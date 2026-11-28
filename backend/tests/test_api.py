@@ -46,6 +46,12 @@ class FakeDatabase:
         """Simulate counting the document's chunks."""
         return 3
 
+    def scalars(self, query):
+        """Simulate fetching all uploaded documents."""
+        return SimpleNamespace(
+            all=lambda: [self.document] if self.document else []
+        )
+
     def delete(self, document):
         self.deleted_document = document
 
@@ -98,8 +104,33 @@ def test_health_endpoint(client):
 
 
 # --------------------------------------------------
-# 2. Document detail endpoint
+# 2. Document listing and detail endpoints
 # --------------------------------------------------
+
+def test_list_documents_success(client):
+    response = client.get("/api/documents")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["documents_count"] == 1
+    assert len(data["documents"]) == 1
+    assert data["documents"][0]["id"] == str(DOCUMENT_ID)
+    assert data["documents"][0]["filename"] == "test_document.pdf"
+    assert data["documents"][0]["status"] == "indexed"
+    assert data["documents"][0]["chunks_count"] == 3
+
+
+def test_list_documents_empty(client, fake_db):
+    fake_db.document = None
+
+    response = client.get("/api/documents")
+
+    assert response.status_code == 200
+    assert response.json()["documents_count"] == 0
+    assert response.json()["documents"] == []
+
 
 def test_get_document_success(client):
     response = client.get(f"/api/documents/{DOCUMENT_ID}")

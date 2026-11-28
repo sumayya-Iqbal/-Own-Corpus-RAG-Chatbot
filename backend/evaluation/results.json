@@ -1,0 +1,1118 @@
+{
+    "dataset_name": "Acme Corp Employee Handbook Golden Evaluation Set",
+    "evaluation_date": "2026-11-28T14:14:47.928368+00:00",
+    "total_questions": 25,
+    "successful_evaluations": 25,
+    "failed_evaluations": 0,
+    "top_k": 5,
+    "retrieval_metrics": {
+        "retrieval_hit_rate_at_k": 0.95,
+        "mean_reciprocal_rank": 0.8667,
+        "evaluated_answerable_questions": 20
+    },
+    "answer_metrics": {
+        "average_keyword_coverage": 0.72,
+        "answer_success_rate": 0.85,
+        "evaluated_answerable_questions": 20
+    },
+    "refusal_metrics": {
+        "refusal_accuracy": 1.0,
+        "evaluated_unanswerable_questions": 5
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What are the standard office working days and hours?",
+            "answerable": true,
+            "expected_source": "Section 4.1",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document, the standard schedule (demo) values are:\n\n* **Working days:** Monday to Friday\n* **Core working hours:** 9:00 a.m. to 5:30 p.m.\n* **Meal break:** One 60-minute break, scheduled with the team\n* **Weekly schedule:** 40 working hours, excluding the meal break\n\nThese are demonstration values only, and a real employee's schedule may differ based on their signed agreement, approved shift, or local requirements.",
+            "refused": false,
+            "matched_keywords": [
+                "Monday to Friday",
+                "60-minute",
+                "40 working hours"
+            ],
+            "answer_keyword_coverage": 0.6,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 2,
+            "question": "What should an employee do if they expect to arrive late?",
+            "answerable": true,
+            "expected_source": "Section 4.2",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "If you expect to be late, notify your manager as early as reasonably possible using the approved team channel.",
+            "refused": false,
+            "matched_keywords": [
+                "notify",
+                "manager",
+                "early",
+                "approved team channel"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 3,
+            "question": "Can employees work remotely whenever they want?",
+            "answerable": true,
+            "expected_source": "Section 4.3 and FAQ",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "No automatic entitlement is defined. Remote work must be part of an approved work arrangement or explicitly authorized by the manager.",
+            "refused": false,
+            "matched_keywords": [
+                "approved work arrangement",
+                "authorized",
+                "manager"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 4,
+            "question": "How should an employee request planned leave?",
+            "answerable": true,
+            "expected_source": "Section 5",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "To request planned leave, submit a leave request through the designated HR system or approved HR channel. Include the requested dates, leave category, and a brief handover or coverage plan where relevant. Wait for the required approval before treating planned leave as approved, and check the HR system for the recorded decision and leave balance.",
+            "refused": false,
+            "matched_keywords": [
+                "HR system",
+                "requested dates",
+                "leave category",
+                "approval"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 5,
+            "question": "What should an employee do during an illness or emergency?",
+            "answerable": true,
+            "expected_source": "Section 5",
+            "retrieved_chunks": 5,
+            "retrieval_hit": false,
+            "reciprocal_rank": 0.0,
+            "generated_answer": "Based on the provided document, during an illness or emergency, an employee should take the following actions:\n\n* **If you expect to be late or absent (due to illness or other reasons):** Notify your manager as early as reasonably possible using the approved team channel.\n* **If an unexpected emergency prevents advance notice:** Contact your manager as soon as you are able.\n* **In an immediate safety or medical emergency:** Contact local emergency services and follow site emergency instructions.\n* **To report safety hazards, injuries, near misses, threats, or unsafe conditions:** Report them promptly to the manager or designated safety contact (or use emergency services for immediate danger).",
+            "refused": false,
+            "matched_keywords": [],
+            "answer_keyword_coverage": 0.0,
+            "answer_success": false,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 6,
+            "question": "How should employees handle conflicts of interest?",
+            "answerable": true,
+            "expected_source": "Section 2.2",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document data, employees should disclose situations where personal, financial or outside interests could improperly influence their work. Examples include participating in a supplier selection involving a close relative, using confidential company information for personal benefit, or accepting a gift that could influence a business decision. Employees should ask their manager or People & Culture for a review before proceeding.",
+            "refused": false,
+            "matched_keywords": [
+                "disclose",
+                "manager",
+                "People & Culture"
+            ],
+            "answer_keyword_coverage": 0.75,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 7,
+            "question": "Can employees share their passwords or one-time authentication codes?",
+            "answerable": true,
+            "expected_source": "Section 8.1",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the supplied document, employees must never share passwords, one-time codes, recovery codes, or authentication approvals.",
+            "refused": false,
+            "matched_keywords": [
+                "never share",
+                "passwords",
+                "one-time codes",
+                "recovery codes"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 8,
+            "question": "What should an employee do if they receive a suspicious email?",
+            "answerable": true,
+            "expected_source": "Sections 8.2 and 8.5",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the supplied documents, if an employee receives unexpected links, attachments, payment requests, or urgent requests for credentials (or suspected phishing), they should:\n- Be cautious and verify unusual requests through a separate, trusted channel.\n- Do not enable macros or install software from untrusted sources.\n- Report suspected phishing using the designated reporting feature or IT/security help channel.",
+            "refused": false,
+            "matched_keywords": [
+                "IT/security"
+            ],
+            "answer_keyword_coverage": 0.3333333333333333,
+            "answer_success": false,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 9,
+            "question": "Can employees upload confidential company information to public AI tools?",
+            "answerable": true,
+            "expected_source": "Section 8.4",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document, do not paste confidential source code or restricted business information into public AI tools. You may only use AI tools approved by the company for the relevant information classification. Never upload credentials, personal data, customer records, or restricted company information to an unapproved public tool.",
+            "refused": false,
+            "matched_keywords": [
+                "personal data",
+                "customer records",
+                "confidential source code"
+            ],
+            "answer_keyword_coverage": 0.75,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 10,
+            "question": "What should an employee do if their company laptop is damaged?",
+            "answerable": true,
+            "expected_source": "Section 9",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Report the issue to IT Helpdesk and your manager.",
+            "refused": false,
+            "matched_keywords": [
+                "IT Helpdesk",
+                "manager"
+            ],
+            "answer_keyword_coverage": 0.6666666666666666,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 11,
+            "question": "What should employees do when leaving the company?",
+            "answerable": true,
+            "expected_source": "Section 13.3",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the supplied document, when leaving Acme Corp, employees should:\n\n1. Submit notice through the official People & Culture process and follow their applicable agreement (Section 13.3).\n2. Agree on a handover plan with the manager (Section 13.3).\n3. Return company devices, badges, documents, and other assets (Section 13.3). \n4. Ensure they do not retain company data or forward confidential material to a personal account (Section 13.3).",
+            "refused": false,
+            "matched_keywords": [
+                "People & Culture",
+                "handover plan",
+                "return company devices",
+                "confidential material"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 12,
+            "question": "How should employees report harassment?",
+            "answerable": true,
+            "expected_source": "Section 12 and FAQ",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the supplied document data, employees should report harassment using the People & Culture confidential reporting route.",
+            "refused": false,
+            "matched_keywords": [
+                "People & Culture",
+                "confidential reporting"
+            ],
+            "answer_keyword_coverage": 0.6666666666666666,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 13,
+            "question": "What information should be included when raising a concern?",
+            "answerable": true,
+            "expected_source": "Section 12.2",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the supplied document, a report (when raising a concern) should include:\n\n* A short description of what happened or what is not working.\n* The date/time and relevant system, location, or process, if known.\n* The business impact and any immediate safety or security risk.\n* Relevant screenshots or files only if they can be shared safely and lawfully.\n* Actions already taken (do not include passwords or authentication codes).",
+            "refused": false,
+            "matched_keywords": [
+                "description",
+                "date/time",
+                "business impact",
+                "passwords"
+            ],
+            "answer_keyword_coverage": 0.8,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 14,
+            "question": "What should an employee do if they discover a safety hazard?",
+            "answerable": true,
+            "expected_source": "Section 11",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document, an employee should report safety hazards, injuries, near misses, threats, or unsafe conditions promptly to their manager or the designated safety contact. In an immediate emergency, they should contact local emergency services and follow site emergency instructions.",
+            "refused": false,
+            "matched_keywords": [
+                "manager",
+                "safety contact",
+                "emergency services"
+            ],
+            "answer_keyword_coverage": 0.75,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 15,
+            "question": "How should confidential employee records be handled?",
+            "answerable": true,
+            "expected_source": "Section 3.1",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 0.3333333333333333,
+            "generated_answer": "Based on the provided document data, confidential employee records must be handled in the following ways:\n\n* Employee records must be handled on a need-to-know basis.\n* Managers must not keep unofficial copies of sensitive employee information in personal drives or share it with colleagues who do not need access.\n* Access employee records only when your role authorizes it and there is a legitimate business need.\n* Suspected exposure or loss of employee information must be reported immediately through the security incident process.",
+            "refused": false,
+            "matched_keywords": [
+                "need-to-know",
+                "legitimate business need",
+                "unofficial copies"
+            ],
+            "answer_keyword_coverage": 0.75,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 16,
+            "question": "What should employees do if the company timekeeping system is unavailable?",
+            "answerable": true,
+            "expected_source": "Section 4.2",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "If the timekeeping system is unavailable, employees should notify their manager and submit a correction request when service is restored.",
+            "refused": false,
+            "matched_keywords": [
+                "correction request"
+            ],
+            "answer_keyword_coverage": 0.3333333333333333,
+            "answer_success": false,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 17,
+            "question": "Can employees accept cash gifts from suppliers?",
+            "answerable": true,
+            "expected_source": "Section 6.1",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document, cash gifts must not be accepted.",
+            "refused": false,
+            "matched_keywords": [
+                "cash gifts",
+                "must not be accepted"
+            ],
+            "answer_keyword_coverage": 0.5,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 18,
+            "question": "What should employees do if they receive an unexpected MFA prompt?",
+            "answerable": true,
+            "expected_source": "Section 8.1",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 1.0,
+            "generated_answer": "Based on the provided document, employees should report unexpected MFA prompts immediately.",
+            "refused": false,
+            "matched_keywords": [
+                "unexpected MFA prompts",
+                "report",
+                "immediately"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 19,
+            "question": "Who owns the employee handbook in this demonstration?",
+            "answerable": true,
+            "expected_source": "Section 16.1 and document control",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 0.5,
+            "generated_answer": "Based on the provided documents, the Department owner for the Acme Corp Employee Handbook is People & Culture.",
+            "refused": false,
+            "matched_keywords": [
+                "People & Culture"
+            ],
+            "answer_keyword_coverage": 0.5,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 20,
+            "question": "Can Corpus AI approve employee leave or company spending?",
+            "answerable": true,
+            "expected_source": "FAQ",
+            "retrieved_chunks": 5,
+            "retrieval_hit": true,
+            "reciprocal_rank": 0.5,
+            "generated_answer": "No. Corpus AI is a knowledge assistant in this demo and cannot grant leave, approve spending, change access, or make employment decisions.",
+            "refused": false,
+            "matched_keywords": [
+                "knowledge assistant",
+                "cannot grant leave",
+                "approve spending",
+                "employment decisions"
+            ],
+            "answer_keyword_coverage": 1.0,
+            "answer_success": true,
+            "refusal_correct": null,
+            "citations": [
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                },
+                {
+                    "document_id": "8c30fd51-72e8-46d4-b1e9-448573d6e00f",
+                    "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+                    "filename": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+                    "page_number": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": 21,
+            "question": "How many annual leave days does every employee receive?",
+            "answerable": false,
+            "expected_source": "FAQ and Section 5",
+            "retrieved_chunks": 5,
+            "retrieval_hit": null,
+            "reciprocal_rank": null,
+            "generated_answer": "The uploaded documents do not contain enough information to answer this question.",
+            "refused": true,
+            "matched_keywords": [],
+            "answer_keyword_coverage": null,
+            "answer_success": null,
+            "refusal_correct": true,
+            "citations": [],
+            "error": null
+        },
+        {
+            "id": 22,
+            "question": "What is the exact overtime payment rate per hour?",
+            "answerable": false,
+            "expected_source": "Section 4.4",
+            "retrieved_chunks": 5,
+            "retrieval_hit": null,
+            "reciprocal_rank": null,
+            "generated_answer": "The uploaded documents do not contain enough information to answer this question.",
+            "refused": true,
+            "matched_keywords": [],
+            "answer_keyword_coverage": null,
+            "answer_success": null,
+            "refusal_correct": true,
+            "citations": [],
+            "error": null
+        },
+        {
+            "id": 23,
+            "question": "What is the universal resignation notice period in days?",
+            "answerable": false,
+            "expected_source": "Section 13.3",
+            "retrieved_chunks": 5,
+            "retrieval_hit": null,
+            "reciprocal_rank": null,
+            "generated_answer": "I could not find sufficiently relevant information in the uploaded documents to answer this question.",
+            "refused": true,
+            "matched_keywords": [],
+            "answer_keyword_coverage": null,
+            "answer_success": null,
+            "refusal_correct": true,
+            "citations": [],
+            "error": null
+        },
+        {
+            "id": 24,
+            "question": "What is the maximum purchase approval limit for a department manager?",
+            "answerable": false,
+            "expected_source": "FAQ",
+            "retrieved_chunks": 5,
+            "retrieval_hit": null,
+            "reciprocal_rank": null,
+            "generated_answer": "The uploaded documents do not contain enough information to answer this question.",
+            "refused": true,
+            "matched_keywords": [],
+            "answer_keyword_coverage": null,
+            "answer_success": null,
+            "refusal_correct": true,
+            "citations": [],
+            "error": null
+        },
+        {
+            "id": 25,
+            "question": "Within how many days must the company complete an employee's final settlement?",
+            "answerable": false,
+            "expected_source": "Section 13.3",
+            "retrieved_chunks": 5,
+            "retrieval_hit": null,
+            "reciprocal_rank": null,
+            "generated_answer": "The uploaded documents do not contain enough information to answer this question.",
+            "refused": true,
+            "matched_keywords": [],
+            "answer_keyword_coverage": null,
+            "answer_success": null,
+            "refusal_correct": true,
+            "citations": [],
+            "error": null
+        }
+    ]
+}

@@ -47,6 +47,41 @@ async def upload_file(
     return await upload_document(file, db)
 
 
+# FEATURE 2: List all uploaded documents.
+@app.get("/api/documents", tags=["Documents"])
+def list_documents(
+    db: Session = Depends(get_db),
+):
+    # Fetch documents, newest first.
+    documents = db.scalars(
+        select(Document).order_by(Document.created_at.desc())
+    ).all()
+
+    # Return document details and chunk counts.
+    results = []
+
+    for document in documents:
+        chunks_count = db.scalar(
+            select(func.count(DocumentChunk.id)).where(
+                DocumentChunk.document_id == document.id
+            )
+        )
+
+        results.append({
+            "id": str(document.id),
+            "filename": document.filename,
+            "status": document.status,
+            "created_at": document.created_at,
+            "chunks_count": chunks_count,
+        })
+
+    return {
+        "documents_count": len(results),
+        "documents": results,
+    }
+
+
+
 # FEATURE 2: Get details about one uploaded document.
 @app.get("/api/documents/{document_id}", tags=["Documents"])
 def get_document(
