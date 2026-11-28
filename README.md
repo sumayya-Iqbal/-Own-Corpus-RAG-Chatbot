@@ -338,6 +338,8 @@ Use the local URL printed by Vite to open the application.
 
 | GET | `/health` | Health check |
 
+| GET | `/api/documents` | List uploaded documents |
+
 | POST | `/api/documents/upload` | Upload a document |
 
 | GET | `/api/documents/{document\_id}` | Get document details |
