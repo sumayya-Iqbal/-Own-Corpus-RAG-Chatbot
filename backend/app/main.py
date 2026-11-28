@@ -1,8 +1,10 @@
 
 import logging
+import time
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -15,13 +17,28 @@ from app.retrieval.search import search_similar_chunks
 from app.generation.service import generate_answer
 
 
-# Configure logging so errors appear in the terminal.
+# Configure logging so application messages appear in the terminal.
 logger = logging.getLogger(__name__)
 
+
+# Create the FastAPI application.
 app = FastAPI(
     title="Production RAG Service",
-    description="A document-based question-answering API using RAG.",
-    version="0.1.0",
+    description="A document-based Retrieval-Augmented Generation API.",
+    version="1.0.0",
+)
+
+
+# Allow the React frontend to communicate with the FastAPI backend.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -57,9 +74,9 @@ def list_documents(
         select(Document).order_by(Document.created_at.desc())
     ).all()
 
-    # Return document details and chunk counts.
     results = []
 
+    # Include the number of chunks belonging to each document.
     for document in documents:
         chunks_count = db.scalar(
             select(func.count(DocumentChunk.id)).where(
@@ -81,32 +98,26 @@ def list_documents(
     }
 
 
-
-# FEATURE 2: Get details about one uploaded document.
+# FEATURE 3: Get details about one uploaded document.
 @app.get("/api/documents/{document_id}", tags=["Documents"])
 def get_document(
     document_id: UUID,
     db: Session = Depends(get_db),
 ):
-    # Step 1: Find the document using its UUID.
     document = db.get(Document, document_id)
 
-    # Step 2: Return 404 if the document does not exist.
     if document is None:
         raise HTTPException(
             status_code=404,
             detail="Document not found.",
         )
 
-    # Step 3: Count its chunks directly in the database.
-    # This avoids loading every chunk and embedding into memory.
     chunks_count = db.scalar(
         select(func.count(DocumentChunk.id)).where(
             DocumentChunk.document_id == document_id
         )
     )
 
-    # Step 4: Return useful document information.
     return {
         "id": str(document.id),
         "filename": document.filename,
@@ -116,13 +127,12 @@ def get_document(
     }
 
 
-# FEATURE 3: Delete a document and its associated chunks.
+# FEATURE 4: Delete a document and its associated chunks.
 @app.delete("/api/documents/{document_id}", tags=["Documents"])
 def delete_document(
     document_id: UUID,
     db: Session = Depends(get_db),
 ):
-    # Step 1: Check whether the document exists.
     document = db.get(Document, document_id)
 
     if document is None:
@@ -132,11 +142,9 @@ def delete_document(
         )
 
     try:
-        # Step 2: Delete the document.
-        # The SQLAlchemy relationship cascade deletes its chunks too.
+        # Delete the document. Its chunks are deleted through
+        # the configured SQLAlchemy relationship cascade.
         db.delete(document)
-
-        # Step 3: Save the deletion in the database.
         db.commit()
 
         return {
@@ -145,9 +153,7 @@ def delete_document(
         }
 
     except Exception:
-        # Undo the transaction if deletion fails.
         db.rollback()
-
         logger.exception("Document deletion failed")
 
         raise HTTPException(
@@ -156,7 +162,7 @@ def delete_document(
         )
 
 
-# FEATURE 4: Search document chunks using semantic similarity.
+# FEATURE 5: Search document chunks using semantic similarity.
 @app.post("/api/search", tags=["Retrieval"])
 def search_documents(
     request: SearchRequest,
@@ -175,41 +181,82 @@ def search_documents(
     }
 
 
-# FEATURE 5: Retrieve document chunks and generate an answer with Gemini.
+# FEATURE 6: Retrieve chunks and generate a grounded answer.
 @app.post("/api/ask", tags=["Generation"])
 def ask_documents(
     request: AnswerRequest,
     db: Session = Depends(get_db),
 ):
-    # Step 1: Retrieve relevant document chunks from Neon.
+    # Start measuring the complete RAG request.
+    total_start = time.perf_counter()
+
+    # STEP 1: Retrieve relevant chunks from Neon PostgreSQL.
+    retrieval_start = time.perf_counter()
+
     retrieved_chunks = search_similar_chunks(
         question=request.question,
         db=db,
         top_k=request.top_k,
     )
 
+    retrieval_time = time.perf_counter() - retrieval_start
+
     try:
-        # Step 2: Send the retrieved context to Gemini.
+        # STEP 2: Generate a grounded answer using Gemini.
+        generation_start = time.perf_counter()
+
         result = generate_answer(
             question=request.question,
             retrieved_chunks=retrieved_chunks,
         )
 
+        generation_time = time.perf_counter() - generation_start
+
     except Exception:
-        # Log the actual error in the backend terminal.
         logger.exception("Gemini answer generation failed")
 
-        # Return a safe message without exposing internal details.
         raise HTTPException(
             status_code=503,
             detail="Answer generation is temporarily unavailable. Please try again.",
         )
 
-    # Step 3: Return the generated answer and its source citations.
+    # STEP 3: Calculate total request time.
+    total_time = time.perf_counter() - total_start
+
+    # Print timing information in the backend terminal.
+    logger.info(
+        "RAG latency | retrieval=%.2fs | generation=%.2fs | total=%.2fs",
+        retrieval_time,
+        generation_time,
+        total_time,
+    )
+
+    # STEP 4: Return the answer, citations, and retrieved chunks.
     return {
         "question": request.question,
         "retrieved_chunks": len(retrieved_chunks),
+
+        "retrieved_chunks_details": [
+            {
+                "chunk_id": str(chunk.get("chunk_id", "")),
+                "document_id": str(chunk.get("document_id", "")),
+                "filename": chunk.get("filename", "Unknown"),
+                "content": chunk.get("content", ""),
+                "page_number": chunk.get("page_number"),
+                "chunk_index": chunk.get("chunk_index"),
+                "similarity_score": chunk.get("similarity_score"),
+            }
+            for chunk in retrieved_chunks
+        ],
+
         "answer": result["answer"],
         "citations": result["citations"],
         "refused": result["refused"],
+
+        # Expose timing information for debugging and monitoring.
+        "latency": {
+            "retrieval_seconds": round(retrieval_time, 2),
+            "generation_seconds": round(generation_time, 2),
+            "total_seconds": round(total_time, 2),
+        },
     }
