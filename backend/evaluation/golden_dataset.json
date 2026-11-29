@@ -1,0 +1,211 @@
+
+{
+  "dataset_name": "Acme Corp Employee Handbook Golden Evaluation Set",
+  "version": "1.0",
+  "source_document": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+  "total_questions": 25,
+  "answerable_questions": 20,
+  "unanswerable_questions": 5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the standard office working days and hours?",
+      "answerable": true,
+      "expected_answer": "The demonstration schedule is Monday to Friday, 9:00 AM to 5:30 PM, with a 60-minute meal break. This represents 40 working hours per week excluding the meal break.",
+      "expected_source": "Section 4.1",
+      "expected_keywords": ["Monday to Friday", "9:00 AM", "5:30 PM", "60-minute", "40 working hours"]
+    },
+    {
+      "id": 2,
+      "question": "What should an employee do if they expect to arrive late?",
+      "answerable": true,
+      "expected_answer": "Notify their manager as early as reasonably possible using the approved team channel.",
+      "expected_source": "Section 4.2",
+      "expected_keywords": ["notify", "manager", "early", "approved team channel"]
+    },
+    {
+      "id": 3,
+      "question": "Can employees work remotely whenever they want?",
+      "answerable": true,
+      "expected_answer": "No. Remote work must be part of an approved work arrangement or explicitly authorized by the manager.",
+      "expected_source": "Section 4.3 and FAQ",
+      "expected_keywords": ["approved work arrangement", "authorized", "manager"]
+    },
+    {
+      "id": 4,
+      "question": "How should an employee request planned leave?",
+      "answerable": true,
+      "expected_answer": "Submit a leave request through the designated HR system or approved HR channel. Include the requested dates, leave category and a brief handover or coverage plan where relevant. Wait for approval.",
+      "expected_source": "Section 5",
+      "expected_keywords": ["HR system", "requested dates", "leave category", "approval"]
+    },
+    {
+      "id": 5,
+      "question": "What should an employee do during an illness or emergency?",
+      "answerable": true,
+      "expected_answer": "Notify their manager as soon as reasonably possible and follow the separate Leave and Attendance Policy.",
+      "expected_source": "Section 5",
+      "expected_keywords": ["notify manager", "as soon as reasonably possible", "separate policy"]
+    },
+    {
+      "id": 6,
+      "question": "How should employees handle conflicts of interest?",
+      "answerable": true,
+      "expected_answer": "Employees should disclose situations where personal, financial or outside interests could improperly influence their work. They should ask their manager or People & Culture for a review before proceeding.",
+      "expected_source": "Section 2.2",
+      "expected_keywords": ["disclose", "personal interests", "manager", "People & Culture"]
+    },
+    {
+      "id": 7,
+      "question": "Can employees share their passwords or one-time authentication codes?",
+      "answerable": true,
+      "expected_answer": "No. Employees must never share passwords, one-time codes, recovery codes or authentication approvals.",
+      "expected_source": "Section 8.1",
+      "expected_keywords": ["never share", "passwords", "one-time codes", "recovery codes"]
+    },
+    {
+      "id": 8,
+      "question": "What should an employee do if they receive a suspicious email?",
+      "answerable": true,
+      "expected_answer": "Report suspected phishing using the designated reporting feature or IT/security help channel. Do not delete evidence and follow the authorized response team's instructions.",
+      "expected_source": "Sections 8.2 and 8.5",
+      "expected_keywords": ["report phishing", "IT/security", "do not delete evidence"]
+    },
+    {
+      "id": 9,
+      "question": "Can employees upload confidential company information to public AI tools?",
+      "answerable": true,
+      "expected_answer": "Employees must use only AI tools approved for the relevant information classification. They must not paste passwords, personal data, customer records, confidential source code or restricted business information into public AI tools.",
+      "expected_source": "Section 8.4",
+      "expected_keywords": ["approved AI tools", "personal data", "customer records", "confidential source code"]
+    },
+    {
+      "id": 10,
+      "question": "What should an employee do if their company laptop is damaged?",
+      "answerable": true,
+      "expected_answer": "Report the damage or malfunction promptly to IT Helpdesk and their manager.",
+      "expected_source": "Section 9",
+      "expected_keywords": ["IT Helpdesk", "manager", "report promptly"]
+    },
+    {
+      "id": 11,
+      "question": "What should employees do when leaving the company?",
+      "answerable": true,
+      "expected_answer": "Submit notice through the official People & Culture process, agree on a handover plan, return company assets and avoid retaining company data or forwarding confidential material to a personal account.",
+      "expected_source": "Section 13.3",
+      "expected_keywords": ["People & Culture", "handover plan", "return company devices", "confidential material"]
+    },
+    {
+      "id": 12,
+      "question": "How should employees report harassment?",
+      "answerable": true,
+      "expected_answer": "Use the People & Culture confidential reporting route. If the normal contact is involved, escalate to the designated senior People & Culture contact.",
+      "expected_source": "Section 12 and FAQ",
+      "expected_keywords": ["People & Culture", "confidential reporting", "senior contact"]
+    },
+    {
+      "id": 13,
+      "question": "What information should be included when raising a concern?",
+      "answerable": true,
+      "expected_answer": "Include a short description of what happened, the date and time and relevant system or location if known, business impact and immediate risks, safely shareable evidence, and actions already taken. Do not include passwords or authentication codes.",
+      "expected_source": "Section 12.2",
+      "expected_keywords": ["description", "date/time", "business impact", "evidence", "passwords"]
+    },
+    {
+      "id": 14,
+      "question": "What should an employee do if they discover a safety hazard?",
+      "answerable": true,
+      "expected_answer": "Report hazards, injuries, near misses, threats or unsafe conditions promptly to their manager or designated safety contact. For immediate danger, contact local emergency services.",
+      "expected_source": "Section 11",
+      "expected_keywords": ["report hazards", "manager", "safety contact", "emergency services"]
+    },
+    {
+      "id": 15,
+      "question": "How should confidential employee records be handled?",
+      "answerable": true,
+      "expected_answer": "Employee records must be handled on a need-to-know basis. Access should be limited to authorized roles with a legitimate business need. Managers must not keep unofficial copies or share records unnecessarily.",
+      "expected_source": "Section 3.1",
+      "expected_keywords": ["need-to-know", "authorized", "legitimate business need", "unofficial copies"]
+    },
+    {
+      "id": 16,
+      "question": "What should employees do if the company timekeeping system is unavailable?",
+      "answerable": true,
+      "expected_answer": "Notify their manager and submit a correction request when the service is restored.",
+      "expected_source": "Section 4.2",
+      "expected_keywords": ["notify manager", "correction request", "service restored"]
+    },
+    {
+      "id": 17,
+      "question": "Can employees accept cash gifts from suppliers?",
+      "answerable": true,
+      "expected_answer": "No. Cash gifts must not be accepted. Other gifts, invitations or hospitality connected to company work must be disclosed to the manager and handled under applicable rules.",
+      "expected_source": "Section 6.1",
+      "expected_keywords": ["cash gifts", "must not be accepted", "disclose", "manager"]
+    },
+    {
+      "id": 18,
+      "question": "What should employees do if they receive an unexpected MFA prompt?",
+      "answerable": true,
+      "expected_answer": "Report unexpected MFA prompts or suspected credential theft immediately.",
+      "expected_source": "Section 8.1",
+      "expected_keywords": ["unexpected MFA prompts", "report", "immediately"]
+    },
+    {
+      "id": 19,
+      "question": "Who owns the employee handbook in this demonstration?",
+      "answerable": true,
+      "expected_answer": "People & Culture is the document owner in this demonstration.",
+      "expected_source": "Section 16.1 and document control",
+      "expected_keywords": ["People & Culture", "document owner"]
+    },
+    {
+      "id": 20,
+      "question": "Can Corpus AI approve employee leave or company spending?",
+      "answerable": true,
+      "expected_answer": "No. Corpus AI is a knowledge assistant. It can explain documented processes but cannot grant leave, approve spending, change access or make employment decisions.",
+      "expected_source": "FAQ",
+      "expected_keywords": ["knowledge assistant", "cannot grant leave", "approve spending", "employment decisions"]
+    },
+    {
+      "id": 21,
+      "question": "How many annual leave days does every employee receive?",
+      "answerable": false,
+      "expected_answer": "The handbook does not specify an annual leave allowance. Employees should check the current Leave and Attendance Policy and their applicable employment terms, or contact People & Culture.",
+      "expected_source": "FAQ and Section 5",
+      "expected_keywords": ["not specified", "Leave and Attendance Policy", "People & Culture"]
+    },
+    {
+      "id": 22,
+      "question": "What is the exact overtime payment rate per hour?",
+      "answerable": false,
+      "expected_answer": "The handbook does not define overtime rates or guarantee overtime payment. Refer to the applicable employment agreement and approved overtime procedure.",
+      "expected_source": "Section 4.4",
+      "expected_keywords": ["does not define", "overtime rates", "employment agreement"]
+    },
+    {
+      "id": 23,
+      "question": "What is the universal resignation notice period in days?",
+      "answerable": false,
+      "expected_answer": "The handbook does not set a universal notice period. Employees must verify the requirement in their applicable agreement and current approved policy.",
+      "expected_source": "Section 13.3",
+      "expected_keywords": ["does not set", "universal notice period", "applicable agreement"]
+    },
+    {
+      "id": 24,
+      "question": "What is the maximum purchase approval limit for a department manager?",
+      "answerable": false,
+      "expected_answer": "The handbook does not specify purchase approval limits or approvers. Employees should follow the Procurement and Purchase Approval SOP and current delegated-authority rules.",
+      "expected_source": "FAQ",
+      "expected_keywords": ["does not specify", "approval limits", "Procurement and Purchase Approval SOP"]
+    },
+    {
+      "id": 25,
+      "question": "Within how many days must the company complete an employee's final settlement?",
+      "answerable": false,
+      "expected_answer": "The handbook does not set a final-settlement deadline. The details must be verified from the applicable agreement and approved policies.",
+      "expected_source": "Section 13.3",
+      "expected_keywords": ["does not set", "final-settlement deadline", "applicable agreement"]
+    }
+  ]
+}

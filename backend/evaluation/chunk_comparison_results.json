@@ -1,0 +1,1739 @@
+{
+    "experiment_name": "RAG Chunking Configuration Comparison",
+    "evaluation_date": "2026-11-28T14:31:23.359521+00:00",
+    "source_document": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "similarity_metric": "Cosine similarity",
+    "top_k": 5,
+    "total_questions": 25,
+    "answerable_questions": 20,
+    "unanswerable_questions": 5,
+    "configurations": {
+        "A": {
+            "configuration": "Current production configuration",
+            "chunk_size": 400,
+            "overlap": 50,
+            "total_chunks": 12,
+            "top_k": 5,
+            "evaluated_answerable_questions": 20,
+            "retrieval_hit_rate_at_5": 0.95,
+            "mean_reciprocal_rank": 0.91,
+            "average_retrieved_similarity": 0.8178,
+            "question_results": [
+                {
+                    "id": 1,
+                    "question": "What are the standard office working days and hours?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8377
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8356
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8202
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.8191
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8181
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "question": "What should an employee do if they expect to arrive late?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8263
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8254
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8245
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8171
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8122
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "question": "Can employees work remotely whenever they want?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8273
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8223
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8167
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8136
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8119
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "question": "How should an employee request planned leave?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8467
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8281
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8205
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8202
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.8171
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "question": "What should an employee do during an illness or emergency?",
+                    "answerable": true,
+                    "retrieval_hit": false,
+                    "reciprocal_rank": 0.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8397
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8364
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8317
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8291
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.825
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "question": "How should employees handle conflicts of interest?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8178
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8171
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.813
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8068
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8044
+                        }
+                    ]
+                },
+                {
+                    "id": 7,
+                    "question": "Can employees share their passwords or one-time authentication codes?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8347
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8336
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8283
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8188
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8182
+                        }
+                    ]
+                },
+                {
+                    "id": 8,
+                    "question": "What should an employee do if they receive a suspicious email?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 0.2,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8404
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8336
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8336
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8304
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8265
+                        }
+                    ]
+                },
+                {
+                    "id": 9,
+                    "question": "Can employees upload confidential company information to public AI tools?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8506
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8326
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8325
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.82
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.809
+                        }
+                    ]
+                },
+                {
+                    "id": 10,
+                    "question": "What should an employee do if their company laptop is damaged?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8374
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8276
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8256
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8244
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8239
+                        }
+                    ]
+                },
+                {
+                    "id": 11,
+                    "question": "What should employees do when leaving the company?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8308
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8241
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8232
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8212
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8204
+                        }
+                    ]
+                },
+                {
+                    "id": 12,
+                    "question": "How should employees report harassment?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.843
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8304
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8277
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8231
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8135
+                        }
+                    ]
+                },
+                {
+                    "id": 13,
+                    "question": "What information should be included when raising a concern?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8291
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8094
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.7991
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.7979
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.7979
+                        }
+                    ]
+                },
+                {
+                    "id": 14,
+                    "question": "What should an employee do if they discover a safety hazard?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8357
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8181
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8162
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8112
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8085
+                        }
+                    ]
+                },
+                {
+                    "id": 15,
+                    "question": "How should confidential employee records be handled?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8603
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8373
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8335
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8334
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8299
+                        }
+                    ]
+                },
+                {
+                    "id": 16,
+                    "question": "What should employees do if the company timekeeping system is unavailable?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8376
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8215
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8131
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8091
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8056
+                        }
+                    ]
+                },
+                {
+                    "id": 17,
+                    "question": "Can employees accept cash gifts from suppliers?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8307
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8045
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7958
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.7948
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.7915
+                        }
+                    ]
+                },
+                {
+                    "id": 18,
+                    "question": "What should employees do if they receive an unexpected MFA prompt?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8452
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8253
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8247
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8243
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8217
+                        }
+                    ]
+                },
+                {
+                    "id": 19,
+                    "question": "Who owns the employee handbook in this demonstration?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8208
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8147
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8056
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.7988
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.7967
+                        }
+                    ]
+                },
+                {
+                    "id": 20,
+                    "question": "Can Corpus AI approve employee leave or company spending?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.8565
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8382
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8257
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8196
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.81
+                        }
+                    ]
+                },
+                {
+                    "id": 21,
+                    "question": "How many annual leave days does every employee receive?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8132
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8055
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7989
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.7982
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.7868
+                        }
+                    ]
+                },
+                {
+                    "id": 22,
+                    "question": "What is the exact overtime payment rate per hour?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8273
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.805
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8029
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.7954
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.7928
+                        }
+                    ]
+                },
+                {
+                    "id": 23,
+                    "question": "What is the universal resignation notice period in days?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.7886
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7865
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.7834
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.777
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.7725
+                        }
+                    ]
+                },
+                {
+                    "id": 24,
+                    "question": "What is the maximum purchase approval limit for a department manager?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8266
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8101
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 10,
+                            "similarity_score": 0.8011
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.7962
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.7953
+                        }
+                    ]
+                },
+                {
+                    "id": 25,
+                    "question": "Within how many days must the company complete an employee's final settlement?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8076
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8026
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.7997
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.7932
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.7932
+                        }
+                    ]
+                }
+            ]
+        },
+        "B": {
+            "configuration": "Smaller chunks",
+            "chunk_size": 250,
+            "overlap": 35,
+            "total_chunks": 19,
+            "top_k": 5,
+            "evaluated_answerable_questions": 20,
+            "retrieval_hit_rate_at_5": 1.0,
+            "mean_reciprocal_rank": 0.9083,
+            "average_retrieved_similarity": 0.8241,
+            "question_results": [
+                {
+                    "id": 1,
+                    "question": "What are the standard office working days and hours?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8484
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8359
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8297
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8211
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 17,
+                            "similarity_score": 0.8163
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "question": "What should an employee do if they expect to arrive late?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8346
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8235
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8235
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8226
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8172
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "question": "Can employees work remotely whenever they want?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8489
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8311
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8229
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8179
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8175
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "question": "How should an employee request planned leave?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8475
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8341
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8298
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8266
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.82
+                        }
+                    ]
+                },
+                {
+                    "id": 5,
+                    "question": "What should an employee do during an illness or emergency?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8388
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8329
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8315
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8311
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8292
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "question": "How should employees handle conflicts of interest?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8379
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8276
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8247
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.821
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8157
+                        }
+                    ]
+                },
+                {
+                    "id": 7,
+                    "question": "Can employees share their passwords or one-time authentication codes?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8404
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8317
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8309
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8283
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8264
+                        }
+                    ]
+                },
+                {
+                    "id": 8,
+                    "question": "What should an employee do if they receive a suspicious email?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 0.3333333333333333,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8414
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8393
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8389
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.833
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8311
+                        }
+                    ]
+                },
+                {
+                    "id": 9,
+                    "question": "Can employees upload confidential company information to public AI tools?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.855
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8466
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8361
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 16,
+                            "similarity_score": 0.8306
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8288
+                        }
+                    ]
+                },
+                {
+                    "id": 10,
+                    "question": "What should an employee do if their company laptop is damaged?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8581
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 9,
+                            "similarity_score": 0.8324
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8293
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8284
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.825
+                        }
+                    ]
+                },
+                {
+                    "id": 11,
+                    "question": "What should employees do when leaving the company?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.835
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.833
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 13,
+                            "similarity_score": 0.8244
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 12,
+                            "similarity_score": 0.8212
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8149
+                        }
+                    ]
+                },
+                {
+                    "id": 12,
+                    "question": "How should employees report harassment?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8578
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8353
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 12,
+                            "similarity_score": 0.8244
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 16,
+                            "similarity_score": 0.8239
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8218
+                        }
+                    ]
+                },
+                {
+                    "id": 13,
+                    "question": "What information should be included when raising a concern?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 0.3333333333333333,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8309
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8203
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 12,
+                            "similarity_score": 0.8105
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8059
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.7964
+                        }
+                    ]
+                },
+                {
+                    "id": 14,
+                    "question": "What should an employee do if they discover a safety hazard?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8289
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8288
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8234
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 12,
+                            "similarity_score": 0.8117
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8096
+                        }
+                    ]
+                },
+                {
+                    "id": 15,
+                    "question": "How should confidential employee records be handled?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 0.5,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8558
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8509
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 13,
+                            "similarity_score": 0.8376
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.8356
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8343
+                        }
+                    ]
+                },
+                {
+                    "id": 16,
+                    "question": "What should employees do if the company timekeeping system is unavailable?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8406
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8194
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.8113
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8111
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8095
+                        }
+                    ]
+                },
+                {
+                    "id": 17,
+                    "question": "Can employees accept cash gifts from suppliers?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.8623
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 7,
+                            "similarity_score": 0.8161
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8153
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8149
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 16,
+                            "similarity_score": 0.808
+                        }
+                    ]
+                },
+                {
+                    "id": 18,
+                    "question": "What should employees do if they receive an unexpected MFA prompt?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 8,
+                            "similarity_score": 0.844
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8337
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8292
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8276
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 11,
+                            "similarity_score": 0.8272
+                        }
+                    ]
+                },
+                {
+                    "id": 19,
+                    "question": "Who owns the employee handbook in this demonstration?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.825
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 0,
+                            "similarity_score": 0.8222
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 17,
+                            "similarity_score": 0.8129
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8124
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8106
+                        }
+                    ]
+                },
+                {
+                    "id": 20,
+                    "question": "Can Corpus AI approve employee leave or company spending?",
+                    "answerable": true,
+                    "retrieval_hit": true,
+                    "reciprocal_rank": 1.0,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 16,
+                            "similarity_score": 0.8694
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8381
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8353
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8273
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 17,
+                            "similarity_score": 0.8219
+                        }
+                    ]
+                },
+                {
+                    "id": 21,
+                    "question": "How many annual leave days does every employee receive?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8323
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.806
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.8052
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8035
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7903
+                        }
+                    ]
+                },
+                {
+                    "id": 22,
+                    "question": "What is the exact overtime payment rate per hour?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.8372
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.8086
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 17,
+                            "similarity_score": 0.8033
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8006
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7997
+                        }
+                    ]
+                },
+                {
+                    "id": 23,
+                    "question": "What is the universal resignation notice period in days?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 6,
+                            "similarity_score": 0.7924
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 13,
+                            "similarity_score": 0.7883
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 5,
+                            "similarity_score": 0.7869
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 4,
+                            "similarity_score": 0.7835
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.781
+                        }
+                    ]
+                },
+                {
+                    "id": 24,
+                    "question": "What is the maximum purchase approval limit for a department manager?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 16,
+                            "similarity_score": 0.8379
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 15,
+                            "similarity_score": 0.8292
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.8261
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 17,
+                            "similarity_score": 0.807
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 18,
+                            "similarity_score": 0.8068
+                        }
+                    ]
+                },
+                {
+                    "id": 25,
+                    "question": "Within how many days must the company complete an employee's final settlement?",
+                    "answerable": false,
+                    "retrieval_hit": null,
+                    "reciprocal_rank": null,
+                    "retrieved_chunks": [
+                        {
+                            "page_number": null,
+                            "chunk_index": 2,
+                            "similarity_score": 0.8064
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 13,
+                            "similarity_score": 0.8027
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 3,
+                            "similarity_score": 0.7971
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 1,
+                            "similarity_score": 0.7967
+                        },
+                        {
+                            "page_number": null,
+                            "chunk_index": 14,
+                            "similarity_score": 0.7941
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}
