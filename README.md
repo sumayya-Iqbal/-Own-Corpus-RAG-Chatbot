@@ -4,7 +4,7 @@
 
 Upload your own documents, ask questions about their contents, and receive AI-generated answers supported by relevant document passages and source citations.
 
-The application is designed to prioritize grounded responses, transparent retrieval, and measurable retrieval quality rather than relying on an LLM's general knowledge.
+The application prioritizes grounded responses, transparent retrieval, and measurable retrieval quality rather than relying on an LLM's general knowledge.
 
 ---
 
@@ -28,7 +28,7 @@ The application is designed to prioritize grounded responses, transparent retrie
 
 ## Project Overview
 
-Traditional chatbots can generate answers using general knowledge, even when the information is not available in a user's documents.
+Traditional chatbots can generate answers using general knowledge, even when the requested information is not available in a user's documents.
 
 This project addresses that problem through Retrieval-Augmented Generation.
 
@@ -37,7 +37,7 @@ Users upload documents, and the application:
 1. Extracts and processes document content.
 2. Splits the content into smaller, meaningful chunks.
 3. Converts chunks into numerical embeddings.
-4. Stores the embeddings in a vector-enabled PostgreSQL database.
+4. Stores embeddings in a vector-enabled PostgreSQL database.
 5. Retrieves relevant passages when a user asks a question.
 6. Generates an answer using the retrieved document context.
 7. Displays the answer, source citations, and retrieved evidence.
@@ -47,14 +47,17 @@ When sufficient supporting information is unavailable, the application is design
 ## Features
 
 ### Document Management
+
 - PDF and DOCX document ingestion.
 - Document validation and text extraction.
 - SHA-256-based duplicate detection.
 - Text chunking with configurable overlap.
 - Document and chunk metadata storage.
+- Multimodal PDF processing with OCR support.
 - Document deletion with associated chunk cleanup.
 
 ### Retrieval-Augmented Generation
+
 - Semantic search using multilingual embeddings.
 - Vector similarity search with PostgreSQL and pgvector.
 - Top-K document chunk retrieval.
@@ -63,13 +66,16 @@ When sufficient supporting information is unavailable, the application is design
 - Relevance filtering and unsupported-answer refusal.
 
 ### Transparency and User Interface
-- React-based frontend built with Vite.
+
+- React frontend built with Vite.
 - FastAPI REST API.
+- Document upload and management.
 - Display of retrieved document chunks.
-- Similarity scores for individual retrieved chunks.
+- Similarity scores for retrieved chunks.
 - Retrieved evidence and citations alongside generated answers.
 
 ### Security and Testing
+
 - Input validation and prompt-injection guardrails.
 - Protection against unsupported answers.
 - Automated backend tests using pytest.
@@ -90,7 +96,7 @@ When sufficient supporting information is unavailable, the application is design
 | Data Validation | Pydantic |
 | Embedding Model | `intfloat/multilingual-e5-small` |
 | Generation Model | Google Gemini 3.5 Flash Lite |
-| Document Processing | PyMuPDF, python-docx |
+| Document Processing | PyMuPDF, python-docx, Tesseract OCR |
 | Testing | pytest |
 | Version Control | Git and GitHub |
 
@@ -98,19 +104,19 @@ When sufficient supporting information is unavailable, the application is design
 
 **FastAPI**
 
-Provides a Python-based REST API with request validation, asynchronous support, and automatically generated OpenAPI documentation.
+Provides a Python-based REST API with request validation and automatically generated OpenAPI documentation.
 
 **Neon PostgreSQL + pgvector**
 
-Combines relational database capabilities with vector similarity search. Document metadata, chunks, and embeddings can be managed within the same database.
+Combines relational database capabilities with vector similarity search. Document metadata, chunks, and embeddings can be managed in the same database.
 
 **Multilingual E5 Small**
 
-Selected as a multilingual embedding model that supports semantic representation across multiple languages while keeping the embedding model relatively lightweight.
+Provides multilingual semantic embeddings while keeping the embedding model relatively lightweight.
 
 **Google Gemini**
 
-Used for generating natural-language responses from retrieved document context.
+Generates natural-language responses using retrieved document context.
 
 **React + Vite**
 
@@ -124,7 +130,7 @@ The application follows a layered architecture to separate responsibilities and 
 
 | Layer | Responsibility |
 |---|---|
-| Frontend | Document upload, question input, answers, citations, and retrieved evidence |
+| Frontend | Document upload, questions, answers, citations, and retrieved evidence |
 | API | HTTP endpoints, request handling, and response validation |
 | Ingestion | File validation, text extraction, chunking, and embedding generation |
 | Retrieval | Question embeddings and vector similarity search |
@@ -144,7 +150,7 @@ The ingestion pipeline performs the following operations:
 6. Generate embeddings for each chunk.
 7. Store the document, metadata, chunks, and embeddings in PostgreSQL.
 
-**Current production chunking configuration**
+**Current chunking configuration**
 
 | Parameter | Value |
 |---|---:|
@@ -158,9 +164,7 @@ When a user submits a question:
 1. The question is converted into an embedding using `intfloat/multilingual-e5-small`.
 2. The backend searches the stored document vectors.
 3. Cosine similarity is used to identify relevant chunks.
-4. The most relevant chunks are returned for answer generation.
-
-**Default retrieval configuration:** Top-K = 5.
+4. Relevant chunks are filtered and returned for answer generation.
 
 ### Answer Generation
 
@@ -168,15 +172,14 @@ The retrieved chunks are passed to Google Gemini with instructions to answer usi
 
 The generation pipeline includes relevance filtering and guardrails to reduce unsupported responses.
 
-The API response contains:
+The API response can include:
 
-- The original question.
-- The generated answer.
+- Original question.
+- Generated answer.
 - Retrieved document chunks.
 - Chunk metadata and similarity scores.
 - Source citations.
-- Refusal status.
-- Retrieval and generation latency information.
+- Retrieval and generation information.
 
 ---
 
@@ -194,18 +197,18 @@ Own Corpus RAG Chatbot/
 │   │   ├── generation/
 │   │   ├── guardrails/
 │   │   ├── schemas/
-│   │   ├── services/
 │   │   └── main.py
 │   │
 │   ├── evaluation/
 │   │   ├── golden_dataset.json
+│   │   ├── results.json
 │   │   ├── run_evaluation.py
 │   │   └── compare_chunking.py
 │   │
-│   └── tests/
+│   ├── tests/
+│   └── reindex_multimodal.py
 │
 ├── frontend/
-├── docs/
 ├── notebooks/
 ├── sample_documents/
 │
@@ -229,27 +232,33 @@ The project includes a golden evaluation dataset containing **25 questions**:
 - 20 answerable questions.
 - 5 unanswerable questions.
 
-### Baseline Evaluation Results
+### Latest Recorded Evaluation Results
 
-The following results were recorded using the existing custom evaluation pipeline.
+The following results were recorded using the project's custom evaluation pipeline.
 
 | Metric | Result |
 |---|---:|
-| Hit Rate@5 | 0.95 |
-| Mean Reciprocal Rank (MRR) | 0.8667 |
-| Answer Keyword Coverage | 0.72 |
-| Answer Success | 0.85 |
-| Refusal Accuracy | 1.00 |
+| Successful questions | 25/25 |
+| Retrieval Hit@10 | 1.00 |
+| Mean Reciprocal Rank (MRR) | 0.875 |
+| Exact Keyword Coverage | 0.8108 |
+| Exact Answer Success | 0.95 |
+| Semantic Keyword Coverage | 0.8608 |
+| Semantic Answer Success | 1.00 |
+| Refusal Accuracy | 0.80 |
+| Policy Abstention Accuracy | 0.50 |
 
 **Metric explanations**
 
-- **Hit Rate@5:** Measures how often at least one relevant result appears in the top five retrieved chunks.
+- **Retrieval Hit@10:** Measures whether a relevant result appears among the top ten retrieved chunks.
 - **MRR:** Measures how highly the first relevant result is ranked.
-- **Answer Keyword Coverage:** A heuristic measuring the coverage of expected answer keywords.
+- **Exact Keyword Coverage:** Measures coverage of expected answer keywords using exact matching.
+- **Semantic Keyword Coverage:** Measures keyword coverage using semantic matching.
 - **Answer Success:** Measures successful answer outcomes under the project's evaluation criteria.
-- **Refusal Accuracy:** Measures refusal performance on the unanswerable evaluation questions.
+- **Refusal Accuracy:** Measures refusal performance on unanswerable questions.
+- **Policy Abstention Accuracy:** Measures whether the system correctly abstains when policy-related evidence is insufficient.
 
-These are baseline results from a limited dataset, not a guarantee of performance on all documents and questions. Keyword coverage is not a substitute for semantic faithfulness evaluation.
+These results are from a limited evaluation dataset and do not guarantee performance on all documents and questions. Keyword coverage is not a substitute for a full semantic faithfulness evaluation.
 
 ### Chunking Configuration Experiment
 
@@ -260,22 +269,14 @@ Two chunking configurations were compared.
 | A — Production | 400 | 50 |
 | B — Alternative | 250 | 35 |
 
-Recorded results:
-
-| Metric | Configuration A | Configuration B |
-|---|---:|---:|
-| Retrieved chunks | 12 | 19 |
-| Hit Rate@5 | 0.95 | 1.00 |
-| MRR | 0.9100 | 0.9083 |
-| Average Similarity | 0.8178 | 0.8241 |
-
-Configuration A remains the current production choice. Configuration B showed promising retrieval results, but the experiment is limited and does not establish that it is universally better.
+Configuration A remains the current production choice. The experiment and its recorded results are documented in `EVAL.md`.
 
 ### Run the Evaluation
 
-From the backend directory:
+From the project root:
 
 ```powershell
+cd backend
 python -m evaluation.run_evaluation
 ```
 
@@ -305,9 +306,6 @@ Before running the application, install:
 
 ```powershell
 git clone https://github.com/sumayya-Iqbal/-Own-Corpus-RAG-Chatbot.git
-```
-
-```powershell
 cd "-Own-Corpus-RAG-Chatbot"
 ```
 
@@ -337,13 +335,13 @@ Activate it:
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the dependencies:
+Install dependencies:
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-Navigate to the backend:
+Navigate to the backend directory:
 
 ```powershell
 cd backend
@@ -369,10 +367,10 @@ Keep the backend terminal running while using the application.
 
 ### 5. Set Up the Frontend
 
-Open a second terminal and navigate to the project folder:
+Open a second terminal and navigate to the frontend directory from the project root:
 
 ```powershell
-cd "C:\Users\MALIK COMPUTER\Documents\Own Corpus RAG Chatbot\frontend"
+cd frontend
 ```
 
 Install frontend dependencies:
@@ -418,7 +416,7 @@ From the backend directory, run:
 pytest -v
 ```
 
-The previously recorded test run completed with **22 passing tests**. Run the tests again after changes to verify the current project state.
+Run the tests after making changes to verify the current project state.
 
 ---
 

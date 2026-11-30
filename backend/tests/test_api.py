@@ -188,9 +188,10 @@ def test_search_documents_success(client, monkeypatch):
         }
     ]
 
-    def fake_search(question, db, top_k):
+    def fake_search(question, db, top_k, document_id=None):
         assert question == "What is annual leave?"
         assert top_k == 5
+        assert document_id is None
         return expected_results
 
     monkeypatch.setattr(
@@ -236,7 +237,8 @@ def test_ask_documents_success(client, monkeypatch):
         "refused": False,
     }
 
-    def fake_search(question, db, top_k):
+    def fake_search(question, db, top_k, document_id=None):
+        assert document_id is None
         return retrieved_chunks
 
     def fake_generate(question, retrieved_chunks):
@@ -270,7 +272,8 @@ def test_ask_documents_success(client, monkeypatch):
 
 
 def test_ask_handles_generation_failure(client, monkeypatch):
-    def fake_search(question, db, top_k):
+    def fake_search(question, db, top_k, document_id=None):
+        assert document_id is None
         return []
 
     def fake_generate(question, retrieved_chunks):

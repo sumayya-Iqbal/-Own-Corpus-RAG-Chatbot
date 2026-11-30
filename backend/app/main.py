@@ -172,6 +172,7 @@ def search_documents(
         question=request.question,
         db=db,
         top_k=request.top_k,
+        document_id=request.document_id,
     )
 
     return {
@@ -197,6 +198,7 @@ def ask_documents(
         question=request.question,
         db=db,
         top_k=request.top_k,
+        document_id=request.document_id,
     )
 
     retrieval_time = time.perf_counter() - retrieval_start
