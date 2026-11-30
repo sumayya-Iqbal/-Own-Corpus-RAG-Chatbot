@@ -1,7 +1,5 @@
-
 from pathlib import Path
 
-from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,13 +14,8 @@ class Settings(BaseSettings):
     # Neon PostgreSQL connection string
     DATABASE_URL: str
 
-    # Gemini API key from the root .env file
-    GEMINI_API_KEY: str = Field(
-        validation_alias=AliasChoices(
-            "Gemini_studio_Key",
-            "GEMINI_API_KEY",
-        )
-    )
+    # Google Gemini API key
+    GEMINI_API_KEY: str
 
     # Always load the same .env file, regardless of working directory.
     model_config = SettingsConfigDict(

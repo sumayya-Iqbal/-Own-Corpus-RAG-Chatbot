@@ -82,3 +82,6 @@ __pypackages__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Isolated RAGAS evaluation environment
+.venv-ragas/
