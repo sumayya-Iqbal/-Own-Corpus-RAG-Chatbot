@@ -1,70 +1,193 @@
-
 # Own Corpus RAG Chatbot
 
-A production-oriented Retrieval-Augmented Generation (RAG) application that answers questions using information from uploaded documents. It retrieves relevant document chunks, generates grounded answers, and displays citations and retrieved evidence.
+**A document-based Retrieval-Augmented Generation (RAG) application built with FastAPI, React, Neon PostgreSQL, pgvector, and Google Gemini.**
+
+Upload your own documents, ask questions about their contents, and receive AI-generated answers supported by relevant document passages and source citations.
+
+The application prioritizes grounded responses, transparent retrieval, and measurable retrieval quality rather than relying on an LLM's general knowledge.
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
+- [Retrieval and Generation Workflow](#retrieval-and-generation-workflow)
+- [Project Structure](#project-structure)
+- [Evaluation and Results](#evaluation-and-results)
+- [Getting Started](#getting-started)
+- [API Endpoints](#api-endpoints)
+- [Running Tests](#running-tests)
+- [Documentation](#documentation)
+- [Security and Limitations](#security-and-limitations)
+- [Future Improvements](#future-improvements)
+
+---
+
+## Project Overview
+
+Traditional chatbots can generate answers using general knowledge, even when the requested information is not available in a user's documents.
+
+This project addresses that problem through Retrieval-Augmented Generation.
+
+Users upload documents, and the application:
+
+1. Extracts and processes document content.
+2. Splits the content into smaller, meaningful chunks.
+3. Converts chunks into numerical embeddings.
+4. Stores embeddings in a vector-enabled PostgreSQL database.
+5. Retrieves relevant passages when a user asks a question.
+6. Generates an answer using the retrieved document context.
+7. Displays the answer, source citations, and retrieved evidence.
+
+When sufficient supporting information is unavailable, the application is designed to refuse rather than invent an answer.
 
 ## Features
 
+### Document Management
+
 - PDF and DOCX document ingestion.
-- Document metadata and SHA-256 duplicate detection.
-- Text extraction, chunking, and embedding generation.
-- Semantic search using PostgreSQL and pgvector.
-- Grounded question answering using Google Gemini.
-- Source citations and retrieved chunk details with similarity scores.
-- Refusal when relevant information is unavailable.
-- Prompt-injection and input validation guardrails.
+- Document validation and text extraction.
+- SHA-256-based duplicate detection.
+- Text chunking with configurable overlap.
+- Document and chunk metadata storage.
+- Multimodal PDF processing with OCR support.
 - Document deletion with associated chunk cleanup.
-- React frontend and FastAPI REST API.
-- Automated tests and a golden-dataset evaluation runner.
+
+### Retrieval-Augmented Generation
+
+- Semantic search using multilingual embeddings.
+- Vector similarity search with PostgreSQL and pgvector.
+- Top-K document chunk retrieval.
+- Context-grounded answer generation using Google Gemini.
+- Source citations linked to retrieved documents.
+- Relevance filtering and unsupported-answer refusal.
+
+### Transparency and User Interface
+
+- React frontend built with Vite.
+- FastAPI REST API.
+- Document upload and management.
+- Display of retrieved document chunks.
+- Similarity scores for retrieved chunks.
+- Retrieved evidence and citations alongside generated answers.
+
+### Security and Testing
+
+- Input validation and prompt-injection guardrails.
+- Protection against unsupported answers.
+- Automated backend tests using pytest.
+- Golden-dataset evaluation.
+- Retrieval configuration comparison experiments.
+
+---
 
 ## Technology Stack
 
 | Component | Technology |
 |---|---|
 | Frontend | React, Vite |
-| Backend | FastAPI |
+| Backend | Python, FastAPI |
 | Database | Neon PostgreSQL |
-| Vector search | pgvector |
-| ORM | SQLAlchemy |
-| Validation | Pydantic |
-| Embedding model | intfloat/multilingual-e5-small |
-| Generation model | Gemini 3.5 Flash Lite |
+| Vector Search | pgvector |
+| ORM | SQLAlchemy 2.0 |
+| Data Validation | Pydantic |
+| Embedding Model | `intfloat/multilingual-e5-small` |
+| Generation Model | Google Gemini 3.5 Flash Lite |
+| Document Processing | PyMuPDF, python-docx, Tesseract OCR |
 | Testing | pytest |
+| Version Control | Git and GitHub |
+
+### Why These Technologies?
+
+**FastAPI**
+
+Provides a Python-based REST API with request validation and automatically generated OpenAPI documentation.
+
+**Neon PostgreSQL + pgvector**
+
+Combines relational database capabilities with vector similarity search. Document metadata, chunks, and embeddings can be managed in the same database.
+
+**Multilingual E5 Small**
+
+Provides multilingual semantic embeddings while keeping the embedding model relatively lightweight.
+
+**Google Gemini**
+
+Generates natural-language responses using retrieved document context.
+
+**React + Vite**
+
+Provides a responsive frontend where users can manage documents, ask questions, and inspect the evidence behind generated answers.
+
+---
 
 ## Architecture
 
-The application separates document ingestion, retrieval, generation, database operations, and API routes into different layers.
+The application follows a layered architecture to separate responsibilities and make the system easier to maintain and extend.
 
-### Document ingestion
+| Layer | Responsibility |
+|---|---|
+| Frontend | Document upload, questions, answers, citations, and retrieved evidence |
+| API | HTTP endpoints, request handling, and response validation |
+| Ingestion | File validation, text extraction, chunking, and embedding generation |
+| Retrieval | Question embeddings and vector similarity search |
+| Generation | Context construction, Gemini calls, and answer generation |
+| Guardrails | Input checks, relevance filtering, and refusal handling |
+| Database | Document metadata, chunks, and vector storage |
+
+### Document Ingestion
+
+The ingestion pipeline performs the following operations:
 
 1. Validate the uploaded file.
-2. Calculate its SHA-256 hash and check for duplicates.
-3. Extract text from the document.
-4. Split the text into overlapping chunks.
-5. Generate embeddings for the chunks.
-6. Store document information, chunk metadata, and vectors in PostgreSQL.
+2. Calculate its SHA-256 hash.
+3. Check whether the document has already been uploaded.
+4. Extract text from the document.
+5. Split extracted text into overlapping chunks.
+6. Generate embeddings for each chunk.
+7. Store the document, metadata, chunks, and embeddings in PostgreSQL.
 
-Current production chunking configuration:
+**Current chunking configuration**
 
-- Chunk size: 400 tokens.
-- Overlap: 50 tokens.
+| Parameter | Value |
+|---|---:|
+| Chunk size | 400 tokens |
+| Chunk overlap | 50 tokens |
 
 ### Retrieval
 
-The user's question is converted into an embedding using `intfloat/multilingual-e5-small`. The backend searches the stored vectors using cosine similarity and retrieves the most relevant chunks.
+When a user submits a question:
 
-Default retrieval setting: Top-K = 5.
+1. The question is converted into an embedding using `intfloat/multilingual-e5-small`.
+2. The backend searches the stored document vectors.
+3. Cosine similarity is used to identify relevant chunks.
+4. Relevant chunks are filtered and returned for answer generation.
 
-### Answer generation
+### Answer Generation
 
-The retrieved chunks are passed to Gemini with instructions to answer only from the supplied document context. The service filters irrelevant results and refuses questions when sufficient supporting information is unavailable.
+The retrieved chunks are passed to Google Gemini with instructions to answer using the supplied document context.
 
-The response includes the answer, citations, and retrieved chunk information.
+The generation pipeline includes relevance filtering and guardrails to reduce unsupported responses.
+
+The API response can include:
+
+- Original question.
+- Generated answer.
+- Retrieved document chunks.
+- Chunk metadata and similarity scores.
+- Source citations.
+- Retrieval and generation information.
+
+---
 
 ## Project Structure
 
 ```text
 Own Corpus RAG Chatbot/
+│
 ├── backend/
 │   ├── app/
 │   │   ├── config/
@@ -75,59 +198,138 @@ Own Corpus RAG Chatbot/
 │   │   ├── guardrails/
 │   │   ├── schemas/
 │   │   └── main.py
+│   │
 │   ├── evaluation/
 │   │   ├── golden_dataset.json
+│   │   ├── results.json
 │   │   ├── run_evaluation.py
 │   │   └── compare_chunking.py
-│   └── tests/
+│   │
+│   ├── tests/
+│   └── reindex_multimodal.py
+│
 ├── frontend/
 ├── notebooks/
 ├── sample_documents/
+│
 ├── .env.example
 ├── .gitignore
+├── AI_USAGE.md
+├── DESIGN.md
 ├── EVAL.md
 ├── README.md
 └── requirements.txt
 ```
 
-## Prerequisites
+---
 
-- Python 3.11 or a compatible Python version.
-- Node.js and npm.
-- A Neon PostgreSQL database with the pgvector extension enabled.
-- A Google Gemini API key.
+## Evaluation and Results
 
-## Setup
+Retrieval quality is an important part of this project. A RAG system should not only generate answers; it should also retrieve relevant evidence and provide reliable responses.
 
-### 1. Clone the repository
+The project includes a golden evaluation dataset containing **25 questions**:
 
-```bash
-git clone <your-public-github-repository-url>
-cd "Own Corpus RAG Chatbot"
-```
+- 20 answerable questions.
+- 5 unanswerable questions.
 
-### 2. Configure environment variables
+### Latest Recorded Evaluation Results
 
-Create your local environment file using the example:
+The following results were recorded using the project's custom evaluation pipeline.
 
-```powershell
-Copy-Item .env.example .env
-```
+| Metric | Result |
+|---|---:|
+| Successful questions | 25/25 |
+| Retrieval Hit@10 | 1.00 |
+| Mean Reciprocal Rank (MRR) | 0.875 |
+| Exact Keyword Coverage | 0.8108 |
+| Exact Answer Success | 0.95 |
+| Semantic Keyword Coverage | 0.8608 |
+| Semantic Answer Success | 1.00 |
+| Refusal Accuracy | 0.80 |
+| Policy Abstention Accuracy | 0.50 |
 
-Update `.env` with your own database connection and Gemini API credentials. Use the variable names provided in `.env.example`.
+**Metric explanations**
 
-Never commit `.env` or expose API keys.
+- **Retrieval Hit@10:** Measures whether a relevant result appears among the top ten retrieved chunks.
+- **MRR:** Measures how highly the first relevant result is ranked.
+- **Exact Keyword Coverage:** Measures coverage of expected answer keywords using exact matching.
+- **Semantic Keyword Coverage:** Measures keyword coverage using semantic matching.
+- **Answer Success:** Measures successful answer outcomes under the project's evaluation criteria.
+- **Refusal Accuracy:** Measures refusal performance on unanswerable questions.
+- **Policy Abstention Accuracy:** Measures whether the system correctly abstains when policy-related evidence is insufficient.
 
-### 3. Set up the backend
+These results are from a limited evaluation dataset and do not guarantee performance on all documents and questions. Keyword coverage is not a substitute for a full semantic faithfulness evaluation.
+
+### Chunking Configuration Experiment
+
+Two chunking configurations were compared.
+
+| Configuration | Chunk Size | Overlap |
+|---|---:|---:|
+| A — Production | 400 | 50 |
+| B — Alternative | 250 | 35 |
+
+Configuration A remains the current production choice. The experiment and its recorded results are documented in `EVAL.md`.
+
+### Run the Evaluation
 
 From the project root:
 
 ```powershell
 cd backend
+python -m evaluation.run_evaluation
+```
+
+Run the chunking comparison:
+
+```powershell
+python -m evaluation.compare_chunking
+```
+
+The evaluation methodology, experiments, and recorded results are documented in `EVAL.md`.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Before running the application, install:
+
+- Python 3.11 or a compatible Python version.
+- Node.js and npm.
+- A Neon PostgreSQL database.
+- PostgreSQL with the pgvector extension enabled.
+- A Google Gemini API key.
+
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/sumayya-Iqbal/-Own-Corpus-RAG-Chatbot.git
+cd "-Own-Corpus-RAG-Chatbot"
+```
+
+### 2. Configure Environment Variables
+
+Create your local environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and configure your database connection and Gemini API credentials using the variable names defined in `.env.example`.
+
+**Important:** Never commit your `.env` file or expose API keys.
+
+### 3. Set Up the Backend
+
+Create a virtual environment in the project root:
+
+```powershell
 python -m venv .venv
 ```
 
-Activate the environment on Windows PowerShell:
+Activate it:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -136,36 +338,58 @@ Activate the environment on Windows PowerShell:
 Install dependencies:
 
 ```powershell
-python -m pip install -r ..\requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Start the API:
+Navigate to the backend directory:
+
+```powershell
+cd backend
+```
+
+Start the FastAPI server:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-### 4. Access the API
+### 4. Access the Backend
 
-Once the backend is running:
+Once the server is running:
 
-- API root: `http://127.0.0.1:8000/`
-- Health check: `http://127.0.0.1:8000/health`
-- Interactive API documentation: `http://127.0.0.1:8000/docs`
+| Service | URL |
+|---|---|
+| API Root | http://127.0.0.1:8000/ |
+| Health Check | http://127.0.0.1:8000/health |
+| Swagger API Documentation | http://127.0.0.1:8000/docs |
 
-### 5. Set up the frontend
+Keep the backend terminal running while using the application.
 
-Open another terminal from the project root:
+### 5. Set Up the Frontend
+
+Open a second terminal and navigate to the frontend directory from the project root:
 
 ```powershell
 cd frontend
+```
+
+Install frontend dependencies:
+
+```powershell
 npm install
+```
+
+Start the development server:
+
+```powershell
 npm run dev
 ```
 
-Use the local URL printed by Vite to open the application.
+Open the local URL displayed by Vite in your browser.
 
-## Main API Endpoints
+---
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -175,67 +399,83 @@ Use the local URL printed by Vite to open the application.
 | POST | `/api/documents/upload` | Upload a document |
 | GET | `/api/documents/{document_id}` | Get document details |
 | DELETE | `/api/documents/{document_id}` | Delete a document |
-| POST | `/api/search` | Retrieve relevant chunks |
-| POST | `/api/ask` | Ask a question and generate an answer |
+| POST | `/api/search` | Retrieve relevant document chunks |
+| POST | `/api/ask` | Ask a question and generate a grounded answer |
 
-## Testing
+Interactive API documentation is available at `/docs` when the backend is running.
 
-Run the automated backend tests from the `backend` directory:
+---
+
+## Running Tests
+
+The backend test suite uses pytest.
+
+From the backend directory, run:
 
 ```powershell
 pytest -v
 ```
 
-## Evaluation
+Run the tests after making changes to verify the current project state.
 
-The project includes a golden dataset of 25 questions:
-
-- 20 answerable questions.
-- 5 unanswerable questions.
-
-The evaluation runner measures retrieval performance, answer keyword coverage, answer success, and refusal accuracy.
-
-Run the evaluation from the project root:
-
-```powershell
-cd backend
-python -m evaluation.run_evaluation
-cd ..
-```
-
-A chunking comparison experiment is also available:
-
-```powershell
-cd backend
-python -m evaluation.compare_chunking
-cd ..
-```
-
-The recorded evaluation results and methodology are documented in `EVAL.md`.
+---
 
 ## Documentation
 
-- `DESIGN.md` — System architecture, data flow, component responsibilities, and design decisions.
-- `EVAL.md` — Evaluation methodology, metrics, experiments, and results.
-- `AI_USAGE.md` — AI tools, models, prompts, and AI-assisted development disclosure.
+Additional project documentation:
 
+| File | Description |
+|---|---|
+| `DESIGN.md` | Architecture, system design, data flow, and technical decisions |
+| `EVAL.md` | Evaluation methodology, metrics, and experiment results |
+| `AI_USAGE.md` | AI tools, models, prompts, and AI-assisted development disclosure |
 
-## Security Notes
+---
 
-- Keep credentials in environment variables.
-- Do not commit `.env` or API keys.
-- Treat uploaded document content as untrusted data.
-- Do not rely on generated answers for decisions requiring authoritative policy or legal confirmation.
+## Security and Limitations
 
-## Limitations
+### Security Considerations
 
-Retrieval quality depends on document quality, chunking, and question wording. Similarity scores are not proof of factual correctness. The evaluation dataset is limited and does not establish performance on every document or language.
+- Store credentials in environment variables.
+- Exclude `.env` and sensitive files from Git.
+- Treat uploaded document content as untrusted input.
+- Apply input validation and prompt-injection guardrails.
+- Generate answers using retrieved document context.
+- Refuse questions when sufficient supporting evidence is unavailable.
+
+### Current Limitations
+
+- PDF and DOCX are the currently supported document formats.
+- Retrieval quality depends on document quality, chunking, and question wording.
+- Similarity scores indicate vector similarity, not factual correctness.
+- The golden evaluation dataset contains only 25 questions.
+- Keyword coverage does not establish semantic faithfulness.
+- Multilingual embedding support does not by itself establish end-to-end Urdu answer quality.
+- The application has not yet been presented as a fully deployed, multi-user production service.
+
+---
 
 ## Future Improvements
 
-- Authentication and user-specific document access.
-- Expanded multilingual evaluation.
-- Retrieval reranking.
-- Observability and token-cost monitoring.
-- Additional document formats.
-- Public deployment.
+The following improvements are planned:
+
+- RAGAS-based semantic evaluation.
+- LLM-as-a-judge evaluation for answer quality and groundedness.
+- Langfuse integration for tracing, monitoring, and token-cost tracking.
+- JWT-based signup and login.
+- User-specific document ownership and access control.
+- Expanded Urdu and multilingual testing.
+- Additional document formats, including TXT, CSV, PPTX, and XLSX.
+- Multilingual retrieval reranking.
+- LangGraph-based workflow orchestration.
+- Public deployment and production monitoring.
+
+---
+
+## Project Goal
+
+The goal of this project is to build a reliable, transparent, and measurable document-question-answering system.
+
+Rather than treating an LLM response as automatically correct, the application makes retrieved evidence visible and evaluates retrieval and answer quality using measurable criteria.
+
+**Built as an Agentic AI and Retrieval-Augmented Generation portfolio project.**
