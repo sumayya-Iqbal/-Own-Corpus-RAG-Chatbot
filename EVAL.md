@@ -292,3 +292,135 @@ The latest answer-generation evaluation achieved a Retrieval Hit Rate@10 of 1.00
 The evaluation also identified opportunities to improve retrieval ranking and make automated answer scoring more representative of semantic correctness.
 
 Further evaluation using additional documents, more diverse questions, and human-reviewed answer judgments would provide stronger evidence of generalization, factual reliability, and production readiness.
+
+---
+
+## 10. Latest Top-10 Evaluation Results
+
+A further evaluation was conducted using the saved Top-10 evaluation results in:
+
+`backend/evaluation/results_top10_full.json`
+
+The evaluation used the existing golden dataset of 25 questions. The recorded results include 20 answerable questions and five unanswerable questions.
+
+### Actual evaluation metrics
+
+| Metric | Actual Result |
+|---|---:|
+| Retrieval Hit Rate@10 | 1.0000 |
+| Mean Reciprocal Rank (MRR) | 0.8750 |
+| Average Answer Keyword Coverage | 0.8008 |
+| Answer Success Rate | 0.9000 |
+| Refusal Accuracy | 0.7500 |
+
+These values are from the latest saved custom evaluation summary. They should be distinguished from the earlier exact and semantic keyword evaluation results documented in Section 5.
+
+### Evaluation execution status
+
+| Item | Result |
+|---|---:|
+| Total questions | 25 |
+| Successful evaluations | 24 |
+| Failed evaluations | 1 |
+| Top-K | 10 |
+
+One evaluation failed because the server disconnected. Therefore, the latest run did not successfully generate an answer for every question.
+
+### Analysis
+
+The Retrieval Hit Rate@10 of 1.00 indicates that the expected source was retrieved for all evaluated answerable questions under the configured retrieval matching method.
+
+The MRR of 0.8750 indicates that relevant retrieved information generally appeared near the top of the ranked results.
+
+The average answer keyword coverage of 0.8008 indicates that generated answers covered approximately 80.08% of the expected keywords on average.
+
+The answer success rate of 0.90 and refusal accuracy of 0.75 indicate that answer generation and refusal handling still have opportunities for improvement.
+
+These metrics are automated evaluation indicators and do not independently establish factual correctness.
+
+## 11. RAGAS Evaluation
+
+A separate evaluation was implemented using RAGAS 0.4.4 to assess answer faithfulness, answer relevancy, and retrieval context quality.
+
+The evaluation script is:
+
+`backend/evaluation/run_ragas_full.py`
+
+The evaluation uses:
+
+- LLM: `gemini-3.5-flash-lite`
+- Embedding model: `intfloat/multilingual-e5-small`
+- Eligible records: 20 answerable questions
+- Four RAGAS metrics:
+  - Faithfulness
+  - Answer Relevancy
+  - Context Precision
+  - Context Recall
+
+### RAGAS smoke test
+
+Before the full evaluation, a one-record smoke test was completed successfully.
+
+| Metric | Smoke-Test Score |
+|---|---:|
+| Faithfulness | 1.0000 |
+| Answer Relevancy | 0.9415 |
+| Context Precision | 1.0000 |
+| Context Recall | 1.0000 |
+
+These scores represent one question only and are not overall system performance results.
+
+### Partial full-evaluation results
+
+The full evaluation was started using the 20 eligible records. However, Gemini API quota limits and temporary service errors interrupted execution.
+
+The saved partial results are:
+
+| Metric | Partial Average | Scored Records |
+|---|---:|---:|
+| Faithfulness | 1.0000 | 6 |
+| Answer Relevancy | 0.9652 | 8 |
+| Context Precision | 0.7931 | 6 |
+| Context Recall | 1.0000 | 9 |
+
+### Evaluation progress
+
+| Status | Records |
+|---|---:|
+| Fully completed (all four metrics) | 3 |
+| Incomplete (some or all metrics missing) | 17 |
+| Total eligible records | 20 |
+
+The partial averages are calculated from different numbers of successfully scored records. They must not be interpreted as final benchmark scores or compared directly as if all metrics used the same sample.
+
+### Evaluation interruption
+
+The main issues were:
+
+- HTTP 429: Gemini free-tier request quota exceeded.
+- HTTP 503: Temporary service unavailability or high demand.
+
+A checkpoint mechanism saves individual metric results and errors in:
+
+`backend/evaluation/results_ragas_full.json`
+
+The evaluation script was updated to skip previously completed metrics and stop further requests when quota or service errors are detected.
+
+The evaluation remains incomplete. It must be resumed after API availability is restored.
+
+## 12. Current Evaluation Limitations and Next Steps
+
+The project now has both custom evaluation metrics and an initial RAGAS evaluation implementation.
+
+However, the RAGAS evaluation is not yet complete. Its partial averages should not be presented as final performance scores.
+
+The next steps are:
+
+1. Resume RAGAS evaluation for the missing metrics across all 20 eligible records.
+2. Verify that all four metrics have been calculated for each eligible record.
+3. Recalculate final metric averages using the completed results.
+4. Review low-scoring questions and investigate retrieval or answer-generation weaknesses.
+5. Update this report with the final RAGAS results.
+6. Integrate Langfuse for additional tracing and observability.
+
+The current results provide useful evidence of retrieval and answer-generation behavior on the Acme Corp Employee Handbook Demo v1.0. However, additional evaluation and human review are required before making stronger claims about factual reliability or production readiness.
