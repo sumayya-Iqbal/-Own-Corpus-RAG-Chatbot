@@ -83,5 +83,7 @@ __pypackages__/
 .DS_Store
 Thumbs.db
 
-# Isolated RAGAS evaluation environment
+# Local evaluation environments
+.ragas-venv/
+
 .venv-ragas/
