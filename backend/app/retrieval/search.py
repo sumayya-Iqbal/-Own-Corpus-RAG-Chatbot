@@ -5,7 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db.models import Document, DocumentChunk
-from app.ingestion.embeddings import get_embedding_model
+from app.ingestion.embeddings import embed_query
+from app.guardrails.service import inspect_document_text
 
 
 def search_similar_chunks(
@@ -18,20 +19,15 @@ def search_similar_chunks(
     Find relevant document chunks using vector cosine similarity.
 
     If document_id is provided, search only that document.
-    Otherwise, search across all uploaded documents.
+    Otherwise, search across all indexed documents.
     """
 
-    # Load the same embedding model used during document indexing.
-    model = get_embedding_model()
-
     # E5 requires the query: prefix for questions.
-    query_embedding = model.encode(
-        [f"query: {question}"],
-        normalize_embeddings=True,
-    )[0].tolist()
+    query_embedding = embed_query(question)
+    top_k = max(1, min(int(top_k), 20))
 
     # Calculate cosine distance between the question
-    # and stored document chunk embeddings.
+    # and the stored document chunks.
     distance = DocumentChunk.embedding.cosine_distance(
         query_embedding
     )
@@ -50,13 +46,13 @@ def search_similar_chunks(
         .where(DocumentChunk.embedding.is_not(None))
     )
 
-    # Apply the document filter only when an ID is supplied.
+    # Apply document-level filtering when a document is selected.
     if document_id is not None:
         statement = statement.where(
             DocumentChunk.document_id == document_id
         )
 
-    # Return the closest matching chunks.
+    # Retrieve the closest matching chunks.
     statement = (
         statement
         .order_by(distance)
@@ -76,9 +72,9 @@ def search_similar_chunks(
             "page_number": chunk.page_number,
             "chunk_index": chunk.chunk_index,
             "similarity_score": round(
-                1 - similarity_distance,
-                4,
+                1 - similarity_distance, 4
             ),
+            "contains_suspicious_instructions": inspect_document_text(chunk.content)["suspicious"],
         })
 
     return matches
