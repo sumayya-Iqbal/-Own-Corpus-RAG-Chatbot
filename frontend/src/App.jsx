@@ -7,19 +7,17 @@ import "./App.css";
 // CONFIGURATION
 // ==========================================
 
-// FastAPI backend address.
-const API_URL = "http://127.0.0.1:8000";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 // ==========================================
 // HELPER FUNCTIONS
 // ==========================================
 
-// Clean escaped Markdown characters before rendering.
 function normalizeMarkdown(content = "") {
   return String(content).replace(/\\([*_`])/g, "$1");
 }
 
-// Safely read JSON responses from the backend.
 async function readApiResponse(response) {
   let data;
 
@@ -38,7 +36,6 @@ async function readApiResponse(response) {
   return data;
 }
 
-// Detect the document file type.
 function getFileType(filename = "") {
   const extension = filename.split(".").pop().toLowerCase();
 
@@ -48,7 +45,6 @@ function getFileType(filename = "") {
   return extension.toUpperCase() || "FILE";
 }
 
-// Group citations by filename and collect unique page numbers.
 function groupCitations(citations = []) {
   const grouped = {};
 
@@ -74,7 +70,6 @@ function groupCitations(citations = []) {
   return Object.values(grouped);
 }
 
-// Format similarity score as a percentage.
 function formatSimilarityScore(score) {
   const numericScore = Number(score);
 
@@ -85,8 +80,142 @@ function formatSimilarityScore(score) {
   return `${(numericScore * 100).toFixed(2)}%`;
 }
 
+function formatPublishedDate(date) {
+  if (!date) return null;
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return String(date);
+  }
+
+  return parsedDate.toLocaleDateString();
+}
+
+function isValidExternalUrl(url) {
+  try {
+    const parsedUrl = new URL(url);
+
+    return (
+      parsedUrl.protocol === "https:" ||
+      parsedUrl.protocol === "http:"
+    );
+  } catch {
+    return false;
+  }
+}
+
 // ==========================================
-// SIDEBAR NAVIGATION COMPONENT
+// ROUTE BADGE
+// ==========================================
+
+function RouteBadge({ route }) {
+  if (!route) return null;
+
+  const routeDetails = {
+    documents: {
+      label: "Document Search",
+      className: "route-documents",
+    },
+    web: {
+      label: "Web Search",
+      className: "route-web",
+    },
+    neither: {
+      label: "No Search",
+      className: "route-neither",
+    },
+  };
+
+  const details = routeDetails[route];
+
+  if (!details) return null;
+
+  return (
+    <div className={`route-badge ${details.className}`}>
+      <span aria-hidden="true">
+        {route === "documents"
+          ? "▤"
+          : route === "web"
+            ? "◎"
+            : "⊘"}
+      </span>
+      {details.label}
+    </div>
+  );
+}
+
+// ==========================================
+// WEB SOURCES
+// ==========================================
+
+function WebSources({ sources = [] }) {
+  if (!Array.isArray(sources) || sources.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="web-sources">
+      <div className="web-sources-heading">
+        <span aria-hidden="true">◎</span>
+        Web Sources
+        <span className="web-source-count">{sources.length}</span>
+      </div>
+
+      <p className="web-sources-description">
+        External sources used for this answer. These are separate
+        from your uploaded document citations.
+      </p>
+
+      <div className="web-sources-list">
+        {sources.map((source, index) => {
+          const title = source.title || `Web source ${index + 1}`;
+          const publishedDate = formatPublishedDate(
+            source.published_date
+          );
+
+          return (
+            <div
+              className="web-source-item"
+              key={`${source.url || title}-${index}`}
+            >
+              <span className="web-source-number">
+                {index + 1}
+              </span>
+
+              <div className="web-source-information">
+                <strong>{title}</strong>
+
+                {publishedDate && (
+                  <span>
+                    Published: {publishedDate}
+                  </span>
+                )}
+
+                {isValidExternalUrl(source.url) ? (
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit source ↗
+                  </a>
+                ) : (
+                  <span className="web-source-unavailable">
+                    Source link unavailable
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// SIDEBAR NAVIGATION
 // ==========================================
 
 function NavigationItem({ icon, label, active, onClick }) {
@@ -105,7 +234,7 @@ function NavigationItem({ icon, label, active, onClick }) {
 }
 
 // ==========================================
-// DOCUMENT UPLOAD COMPONENT
+// DOCUMENT UPLOAD
 // ==========================================
 
 function UploadPanel({
@@ -117,7 +246,6 @@ function UploadPanel({
 }) {
   const fileInputRef = useRef(null);
 
-  // Validate the selected file.
   function handleFileChange(event) {
     const selectedFile = event.target.files?.[0];
 
@@ -134,7 +262,6 @@ function UploadPanel({
     setFile(selectedFile);
   }
 
-  // Handle drag-and-drop file selection.
   function handleDrop(event) {
     event.preventDefault();
 
@@ -250,7 +377,7 @@ function UploadPanel({
 }
 
 // ==========================================
-// DOCUMENT ITEM COMPONENT
+// DOCUMENT ITEM
 // ==========================================
 
 function DocumentItem({ document }) {
@@ -284,12 +411,10 @@ function DocumentItem({ document }) {
 }
 
 // ==========================================
-// RETRIEVED CHUNKS COMPONENT
+// RETRIEVED CHUNKS
 // ==========================================
 
-// Display the actual chunks returned by the retrieval system.
-// This component is rendered in the separate right-side panel.
-function RetrievedChunks({ chunks = [] }) {
+function RetrievedChunks({ chunks = [], totalCount }) {
   if (!Array.isArray(chunks) || chunks.length === 0) {
     return (
       <section className="retrieved-chunks">
@@ -314,10 +439,8 @@ function RetrievedChunks({ chunks = [] }) {
           <strong>Retrieved chunks</strong>
 
           <span>
-            {chunks.length}{" "}
-            {chunks.length === 1 ? "chunk" : "chunks"} fetched from your
-            knowledge base. Similarity indicates semantic relevance,
-            not answer accuracy.
+            {totalCount ?? chunks.length} chunks fetched for this question.
+            Similarity indicates semantic relevance, not answer accuracy.
           </span>
         </div>
       </div>
@@ -378,32 +501,33 @@ function RetrievedChunks({ chunks = [] }) {
 // ==========================================
 
 export default function App() {
-  // ========================================
-  // APPLICATION STATES
-  // ========================================
-
   const [activePage, setActivePage] = useState("overview");
 
-  // Document upload states.
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [uploadMessage, setUploadMessage] = useState(null);
 
-  // Chat states.
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [messages, setMessages] = useState([]);
 
-  // Documents retrieved from the backend.
   const [documents, setDocuments] = useState([]);
   const [documentsLoading, setDocumentsLoading] = useState(true);
   const [documentsError, setDocumentsError] = useState("");
-
-  // Empty string means search across all indexed documents.
   const [selectedDocumentId, setSelectedDocumentId] = useState("");
 
-  // Reference used to scroll to the latest chat message.
   const chatEndRef = useRef(null);
+
+  // Latest assistant response.
+  const latestAssistantMessage = [...messages]
+    .reverse()
+    .find(
+      (message) =>
+        message.role === "assistant" && !message.error
+    );
+
+  const latestRetrievedChunks =
+    latestAssistantMessage?.retrievedChunks || [];
 
   // ========================================
   // FETCH DOCUMENTS
@@ -423,7 +547,6 @@ export default function App() {
 
       setDocuments(loadedDocuments);
 
-      // Clear selection if its document no longer exists.
       setSelectedDocumentId((currentId) => {
         if (
           currentId &&
@@ -445,7 +568,6 @@ export default function App() {
     }
   }, []);
 
-  // Load documents when the application first opens.
   useEffect(() => {
     fetchDocuments();
   }, [fetchDocuments]);
@@ -475,8 +597,6 @@ export default function App() {
 
     try {
       const formData = new FormData();
-
-      // Backend expects the multipart field name "file".
       formData.append("file", file);
 
       const response = await fetch(
@@ -491,21 +611,19 @@ export default function App() {
 
       const documentName = data.filename || file.name;
 
-      // Refresh the document list after successful upload.
       await fetchDocuments();
 
       setUploadMessage({
         type: "success",
         text: `${documentName} uploaded successfully. ${
-          data.chunks !== undefined
-            ? `${data.chunks} chunks created and indexed.`
+          data.chunks_created !== undefined
+            ? `${data.chunks_created} chunks created and indexed.`
             : "Document processed successfully."
         }`,
       });
 
       setFile(null);
 
-      // Reset the HTML file input.
       const input = document.getElementById("document-file");
 
       if (input) {
@@ -532,7 +650,6 @@ export default function App() {
 
     if (!userQuestion || asking) return;
 
-    // Add the user's question to the conversation.
     const userMessage = {
       id: Date.now(),
       role: "user",
@@ -547,44 +664,55 @@ export default function App() {
     try {
       const response = await fetch(`${API_URL}/api/ask`, {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
         },
-
         body: JSON.stringify({
           question: userQuestion,
           top_k: 10,
-
-          // Send the selected document UUID.
-          // null means search across all documents.
           document_id: selectedDocumentId || null,
         }),
       });
 
       const data = await readApiResponse(response);
 
-      // Add the answer and retrieval information to the conversation.
       setMessages((previous) => [
         ...previous,
         {
           id: Date.now() + 1,
           role: "assistant",
           content: data.answer || "No answer was returned.",
+
+          // Document citations are kept separate from web sources.
           citations: Array.isArray(data.citations)
             ? data.citations
             : [],
+
+          // Assignment 7: external web sources.
+          webSources: Array.isArray(data.web_sources)
+            ? data.web_sources
+            : [],
+
+          // Agent routing decision.
+          route: data.route || null,
+          routeReason: data.route_reason || "",
+
           refused: data.refused || false,
 
-          // Keep retrieved chunks in message state.
-          // They will be displayed in the right-side panel.
-          retrievedChunks: Array.isArray(data.retrieved_chunks_details)
+          retrievedChunks: Array.isArray(
+            data.retrieved_chunks_details
+          )
             ? data.retrieved_chunks_details
             : [],
+
+          retrievedCount: Number.isFinite(data.retrieved_chunks)
+            ? data.retrieved_chunks
+            : Array.isArray(data.retrieved_chunks_details)
+              ? data.retrieved_chunks_details.length
+              : 0,
         },
       ]);
     } catch (error) {
-      // Display an error message inside the conversation.
       setMessages((previous) => [
         ...previous,
         {
@@ -592,6 +720,7 @@ export default function App() {
           role: "assistant",
           content: `I couldn't process your request. ${error.message}`,
           citations: [],
+          webSources: [],
           retrievedChunks: [],
           error: true,
         },
@@ -617,22 +746,14 @@ export default function App() {
   }
 
   // ========================================
-  // APPLICATION HEADER
+  // HEADER
   // ========================================
 
   function renderHeader() {
     const pageDetails = {
-      overview: {
-        title: "Overview",
-      },
-
-      assistant: {
-        title: "AI Assistant",
-      },
-
-      documents: {
-        title: "Document Library",
-      },
+      overview: { title: "Overview" },
+      assistant: { title: "AI Assistant" },
+      documents: { title: "Document Library" },
     };
 
     const current = pageDetails[activePage];
@@ -641,9 +762,7 @@ export default function App() {
       <header className="topbar">
         <div className="breadcrumb">
           <span>Acme Corp</span>
-
           <span className="breadcrumb-separator">/</span>
-
           <strong>{current.title}</strong>
         </div>
 
@@ -689,7 +808,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Dashboard statistics. */}
         <section className="stats-grid">
           <div className="stat-card">
             <div className="stat-top">
@@ -740,7 +858,6 @@ export default function App() {
         </section>
 
         <div className="overview-grid">
-          {/* Quick access panel. */}
           <section className="panel quick-access-panel">
             <div className="section-heading">
               <div>
@@ -760,7 +877,6 @@ export default function App() {
 
               <div className="quick-action-content">
                 <strong>Ask your AI assistant</strong>
-
                 <span>
                   Get answers from your company documents.
                 </span>
@@ -780,7 +896,6 @@ export default function App() {
 
               <div className="quick-action-content">
                 <strong>Upload company documents</strong>
-
                 <span>
                   Add PDF and DOCX files to your knowledge base.
                 </span>
@@ -790,7 +905,6 @@ export default function App() {
             </button>
           </section>
 
-          {/* Recent documents panel. */}
           <section className="panel recent-panel">
             <div className="section-heading">
               <div>
@@ -819,9 +933,7 @@ export default function App() {
             ) : documents.length === 0 ? (
               <div className="empty-state">
                 <div className="empty-state-icon">▤</div>
-
                 <strong>No indexed documents</strong>
-
                 <p>
                   Upload a PDF or DOCX file to build your knowledge base.
                 </p>
@@ -839,7 +951,6 @@ export default function App() {
           </section>
         </div>
 
-        {/* Bottom call-to-action banner. */}
         <section className="bottom-banner">
           <div className="banner-icon">✧</div>
 
@@ -871,19 +982,6 @@ export default function App() {
   // ========================================
 
   function renderAssistant() {
-    // Find the latest successful AI response.
-    // Its chunks will be displayed in the right panel.
-    const latestAssistantMessage = [...messages]
-      .reverse()
-      .find(
-        (message) =>
-          message.role === "assistant" &&
-          !message.error
-      );
-
-    const latestRetrievedChunks =
-      latestAssistantMessage?.retrievedChunks || [];
-
     return (
       <section className="assistant-workspace">
         <div className="assistant-heading">
@@ -895,8 +993,8 @@ export default function App() {
             <h1>How can I help you today?</h1>
 
             <p>
-              Ask a question about company policies, HR, IT, operations,
-              or other uploaded documents.
+              Ask about company knowledge or public information.
+              The agent decides whether to use your documents or web search.
             </p>
           </div>
 
@@ -910,15 +1008,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* Two-column layout. */}
         <div className="assistant-content-layout">
-
-          {/* =====================================
-              LEFT SIDE: CHAT
-          ====================================== */}
           <div className="chat-container">
-
-            {/* Chat toolbar. */}
             <div className="chat-toolbar">
               <div className="chat-toolbar-title">
                 <div className="assistant-avatar">✧</div>
@@ -934,11 +1025,10 @@ export default function App() {
               </div>
 
               <span className="secure-label">
-                Knowledge-grounded answers
+                Document and web-grounded answers
               </span>
             </div>
 
-            {/* Document selector. */}
             <div className="document-selector">
               <div className="document-selector-label">
                 <span className="selector-icon">▤</span>
@@ -986,10 +1076,7 @@ export default function App() {
               </div>
             )}
 
-            {/* Chat messages area. */}
             <div className="chat-messages">
-
-              {/* Initial welcome screen. */}
               {messages.length === 0 && (
                 <div className="chat-empty-state">
                   <div className="chat-welcome-icon">✧</div>
@@ -997,8 +1084,8 @@ export default function App() {
                   <h2>Welcome to Acme AI</h2>
 
                   <p>
-                    I can help you find information in your company's
-                    uploaded knowledge base. Ask me a question to get started.
+                    I can answer questions using uploaded documents
+                    or public web information when needed.
                   </p>
 
                   <div className="suggestion-list">
@@ -1032,19 +1119,18 @@ export default function App() {
                       type="button"
                       onClick={() =>
                         setQuestion(
-                          "What are the company's cybersecurity guidelines?"
+                          "What are the latest features in FastAPI?"
                         )
                       }
                     >
-                      <span>◇</span>
-                      What are the cybersecurity guidelines?
+                      <span>◎</span>
+                      What are the latest FastAPI features?
                       <span className="suggestion-arrow">↗</span>
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* Display conversation messages. */}
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -1072,17 +1158,27 @@ export default function App() {
                           : "assistant-bubble"
                       } ${message.error ? "error-bubble" : ""}`}
                     >
-                      {/* Only the generated answer appears in chat. */}
+                      {message.role === "assistant" && (
+                        <RouteBadge route={message.route} />
+                      )}
+
                       <ReactMarkdown>
                         {normalizeMarkdown(message.content)}
                       </ReactMarkdown>
 
-                      {/* Answer citations stay inside the chat. */}
+                      {message.routeReason && (
+                        <p className="route-reason">
+                          <strong>Routing reason:</strong>{" "}
+                          {message.routeReason}
+                        </p>
+                      )}
+
+                      {/* Document citations */}
                       {message.citations?.length > 0 && (
                         <div className="citations">
                           <div className="citations-heading">
                             <span>▤</span>
-                            Sources used
+                            Document citations
                           </div>
 
                           {groupCitations(message.citations).map(
@@ -1113,6 +1209,9 @@ export default function App() {
                           )}
                         </div>
                       )}
+
+                      {/* External web sources: never mixed with document citations */}
+                      <WebSources sources={message.webSources} />
                     </div>
                   </div>
 
@@ -1122,7 +1221,6 @@ export default function App() {
                 </div>
               ))}
 
-              {/* Loading indicator. */}
               {asking && (
                 <div className="message-row assistant-row">
                   <div className="message-avatar">✧</div>
@@ -1138,7 +1236,7 @@ export default function App() {
                       <span />
 
                       <small>
-                        Searching your knowledge base...
+                        Checking your documents and available sources...
                       </small>
                     </div>
                   </div>
@@ -1148,7 +1246,6 @@ export default function App() {
               <div ref={chatEndRef} />
             </div>
 
-            {/* Question input area. */}
             <form className="chat-composer" onSubmit={handleAsk}>
               <div className="composer-input-wrapper">
                 <textarea
@@ -1165,14 +1262,14 @@ export default function App() {
                       event.currentTarget.form.requestSubmit();
                     }
                   }}
-                  placeholder="Ask anything about your company knowledge..."
+                  placeholder="Ask about company documents or public information..."
                   rows={2}
                   disabled={asking}
                 />
 
                 <div className="composer-bottom">
                   <span>
-                    Answers are generated from retrieved company documents.
+                    The agent chooses the appropriate information source.
                   </span>
 
                   <button
@@ -1188,11 +1285,8 @@ export default function App() {
             </form>
           </div>
 
-          {/* =====================================
-              RIGHT SIDE: RETRIEVAL PANEL
-          ====================================== */}
+          {/* RIGHT: DOCUMENT RETRIEVAL DETAILS */}
           <aside className="retrieval-sidebar">
-
             <div className="retrieval-sidebar-header">
               <div>
                 <span className="eyebrow">RAG PIPELINE</span>
@@ -1200,8 +1294,8 @@ export default function App() {
                 <h2>Retrieval details</h2>
 
                 <p>
-                  Context retrieved from your knowledge base for the
-                  latest AI response.
+                  Document chunks retrieved for the latest AI response.
+                  Web sources are displayed separately in the chat.
                 </p>
               </div>
 
@@ -1210,29 +1304,44 @@ export default function App() {
               </span>
             </div>
 
-            {/* Show an informative message before the first question. */}
-            {messages.length === 0 ? (
+            {asking ? (
+              <div className="retrieval-placeholder">
+                <div className="retrieval-placeholder-icon">⌕</div>
+
+                <strong>Processing your question...</strong>
+
+                <p>
+                  Previous retrieval details remain visible until the
+                  new answer is ready.
+                </p>
+              </div>
+            ) : messages.length === 0 ? (
               <div className="retrieval-placeholder">
                 <div className="retrieval-placeholder-icon">⌕</div>
 
                 <strong>No retrieval yet</strong>
 
                 <p>
-                  Ask a question to see the document chunks retrieved
+                  Ask a question to see document chunks retrieved
                   by your RAG system.
                 </p>
               </div>
             ) : (
               <RetrievedChunks
                 chunks={latestRetrievedChunks}
+                totalCount={
+                  latestAssistantMessage?.retrievedCount ??
+                  latestRetrievedChunks.length
+                }
               />
             )}
           </aside>
         </div>
 
         <p className="assistant-disclaimer">
-          AI-generated responses may need verification. Always refer to
-          the cited company documents for important decisions.
+          AI-generated responses may need verification. Review the
+          document citations and external web sources before relying
+          on important information.
         </p>
       </section>
     );
@@ -1271,7 +1380,6 @@ export default function App() {
 
         <div className="documents-layout">
           <div className="documents-main">
-            {/* Upload panel. */}
             <UploadPanel
               file={file}
               setFile={setFile}
@@ -1280,7 +1388,6 @@ export default function App() {
               handleUpload={handleUpload}
             />
 
-            {/* Indexed documents list. */}
             <section className="panel all-documents-panel">
               <div className="section-heading">
                 <div>
@@ -1335,7 +1442,6 @@ export default function App() {
             </section>
           </div>
 
-          {/* Document information sidebar. */}
           <aside className="documents-sidebar">
             <section className="panel supported-panel">
               <span className="eyebrow">SUPPORTED FORMATS</span>
@@ -1388,8 +1494,6 @@ export default function App() {
 
   return (
     <div className="app-shell">
-
-      {/* Sidebar. */}
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-logo">A</div>
@@ -1403,7 +1507,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Workspace information. */}
         <div className="sidebar-workspace">
           <div className="workspace-avatar">AC</div>
 
@@ -1419,7 +1522,6 @@ export default function App() {
           WORKSPACE
         </div>
 
-        {/* Main navigation. */}
         <nav className="sidebar-navigation">
           <NavigationItem
             icon="▦"
@@ -1443,7 +1545,6 @@ export default function App() {
           />
         </nav>
 
-        {/* Knowledge categories. */}
         <div className="sidebar-section-label knowledge-label">
           KNOWLEDGE AREAS
         </div>
@@ -1475,7 +1576,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Sidebar footer. */}
         <div className="sidebar-bottom">
           <div className="sidebar-help">
             <div className="help-icon">?</div>
@@ -1497,15 +1597,12 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Main workspace. */}
       <main className="main-content">
         {renderHeader()}
 
         <div className="page-content">
           {activePage === "overview" && renderOverview()}
-
           {activePage === "assistant" && renderAssistant()}
-
           {activePage === "documents" && renderDocuments()}
         </div>
       </main>

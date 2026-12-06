@@ -1,0 +1,1167 @@
+{
+  "created_at": "2026-12-06T20:01:17.164435+00:00",
+  "judge_model": "gemini-3.5-flash-lite",
+  "dataset_size": 11,
+  "successful": 11,
+  "failed": 0,
+  "mean_overall_score": 4.3636,
+  "mean_scores_1_to_5": {
+    "correctness": 5.0,
+    "relevance": 5.0,
+    "faithfulness": 5.0,
+    "completeness": 5.0,
+    "hallucination_control": 5.0,
+    "citation_accuracy": 3.6364
+  },
+  "records": [
+    {
+      "id": "Q01",
+      "question": "What is the standard demonstration office schedule?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is factually correct, completely addresses the question, is entirely faithful to the retrieved context, and contains no hallucinations. However, citation accuracy is penalized because the answer includes a large list of citations, many of which point to chunks completely unrelated to working hours (e.g., onboarding, information security, asset returns). Only chunk 6339577a-b5e9-4129-b74f-c5aa199439f5 contains the actual information about the standard schedule.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "question": "What should an employee do if they expect to be late or absent?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is completely correct, relevant, faithful, and comprehensive regarding what an employee should do when late or absent, directly mirroring the source text. However, the system provided 10 citations spanning various unrelated sections of the handbook (such as security, IT policies, asset management, and onboarding), whereas the specific information is contained only within chunk 6339577a-b5e9-4129-b74f-c5aa199439f5 (and partly b2cd1538-5e86-4fc0-b349-276b7c5a33dd). While the metadata for the cited chunks matches the retrieved chunks, including numerous irrelevant chunks in the citation list lowers the citation accuracy score.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "question": "What should employees do if the timekeeping system is unavailable?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is factually correct, highly relevant, completely faithful to the retrieved chunks, captures all necessary information from the reference answer, and exhibits no hallucinations. However, the citation accuracy is penalized because the system blindly cited all retrieved chunks rather than only the relevant chunks that actually support the specific statement (specifically chunk 6339577a-b5e9-4129-b74f-c5aa199439f5 or b2cd1538-5e86-4fc0-b349-276b7c5a33dd contain the answer, while the other chunks are irrelevant to this specific query).",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "question": "What does the handbook say about annual leave allowance?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 5
+      },
+      "overall": 5,
+      "rationale": "The generated answer provides a clear, evidence-based abstention fully supported by the retrieved source context (specifically chunks b2cd1538-5e86-4fc0-b349-276b7c5a33dd and 2c2e8c57-b37a-4024-adcd-6af1156ce786). It correctly communicates that the handbook does not specify annual leave allowances and refers the reader to the separate Leave and Attendance Policy. All citation identifiers match the retrieved chunks properly.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "question": "What is the overtime payment rate?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 4
+      },
+      "overall": 5,
+      "rationale": "The generated answer is accurate, fully responsive, faithful to the retrieved source text, and captures all details from the reference answer regarding the lack of defined overtime rates in the handbook. Citation accuracy is slightly penalized because many unneeded chunks were attached, but the specific chunk supporting the answer is present and correct.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "question": "What should employees do if a device is lost or stolen?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is factually correct, highly relevant, completely faithful to the text, and thoroughly complete based on both the reference answer and retrieved chunks. It contains no hallucinations. However, citation accuracy is docked because the answer includes a large block of citations pointing to irrelevant chunks (e.g., about leave policies, employee records, remote work rules, etc.) that do not support the specific claims made in the answer, even though the metadata identifiers themselves match the retrieved sources.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q08",
+      "question": "Does the handbook define a universal resignation notice period?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is accurate, fully addresses the question, remains faithful to the retrieved chunks, and correctly abstains from inventing a notice period. However, the system provided a large list of 10 citations where many chunks are completely irrelevant to the resignation notice topic (e.g., public holidays, remote work, passwords). While the citation metadata matches the retrieved chunks properly, citing every retrieved chunk indiscriminately lowers the citation accuracy score.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "question": "What should employees do during an immediate emergency?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is factually correct, completely addresses the user's question, relies entirely on the retrieved context (faithfulness and hallucination control are perfect), and includes all key points from the reference answer. However, citation accuracy is penalized because the answer lists a large batch of 10 citations (dumping nearly all retrieved chunks), whereas only chunk 'be333f23-ea0e-40de-83cd-d7cf8e14263c' and chunk 'c87d1601-256f-457c-9810-d0f7807af96d' actually contain the supporting information for the claims made in the text.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q11",
+      "question": "What is the final settlement deadline?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 3
+      },
+      "overall": 4,
+      "rationale": "The generated answer is factually correct, completely addresses the user's question by explaining that the handbook does not set a final settlement deadline, and is fully faithful to the source text. However, the system provided 10 citations (dumping almost all retrieved chunks), whereas only one chunk (e3f59cd4-3959-449f-8d2a-ffa28138976b) actually contains the relevant information regarding the final-settlement deadline. While the metadata for all cited chunks matches correctly, citing 9 irrelevant chunks lowers the citation accuracy score.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "e0c7938f-c667-4d96-a24d-06c5a22d2059",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "92969119-1284-4b48-87b8-b99143ce22d2",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "b2cd1538-5e86-4fc0-b349-276b7c5a33dd",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "e3f59cd4-3959-449f-8d2a-ffa28138976b",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "400bd66f-e77d-4639-bd39-a59467e36374",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q12",
+      "question": "How should employees report a suspected security incident?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 5
+      },
+      "overall": 5,
+      "rationale": "The generated answer accurately and comprehensively addresses the question using the retrieved source chunks. It states that employees should immediately report suspected security incidents through the designated IT/security incident channel, follow response team instructions, not delete evidence, and avoid unauthorized investigation, which matches both the reference answer and the source document. All cited chunks have valid metadata that match the retrieved source chunks. Although multiple chunks are cited (some of which are tangential), the primary cited sources contain complete and accurate support for the claims made, and no metadata inaccuracies are present.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [
+        {
+          "chunk_id": "c87d1601-256f-457c-9810-d0f7807af96d",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "5eb9d918-1e49-4f00-a645-aa150196e8ec",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7cb56448-ce9b-436d-aa28-1b390227d24e",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "7fe00583-46eb-42a3-9e02-1149e01b58f8",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "6339577a-b5e9-4129-b74f-c5aa199439f5",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "be333f23-ea0e-40de-83cd-d7cf8e14263c",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "2c2e8c57-b37a-4024-adcd-6af1156ce786",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "8b4a05bb-b5cc-41ac-886b-0fc2cffb4542",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "beb785b0-c1cd-4656-bbab-d2815a69373a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        },
+        {
+          "chunk_id": "218c6592-556d-4e38-97ff-b1a8978d9e6a",
+          "metadata_match": true,
+          "checks": {
+            "document_id_match": true,
+            "filename_match": true,
+            "page_number_match": true
+          }
+        }
+      ],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    },
+    {
+      "id": "Q13",
+      "question": "What time does the company cafeteria close?",
+      "judge_model": "gemini-3.5-flash-lite",
+      "scores": {
+        "correctness": 5,
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "hallucination_control": 5,
+        "citation_accuracy": 5
+      },
+      "overall": 5,
+      "rationale": "The question asks for the closing time of the company cafeteria. The retrieved context contains the employee handbook, which does not mention a cafeteria anywhere. The generated answer correctly abstains by stating that the documents do not contain enough information to answer the question, aligning perfectly with the reference answer. No citations were needed or provided, and hallucination control is maintained.",
+      "unsupported_claims": [],
+      "citation_metadata_verification": [],
+      "execution_status": "success",
+      "attempts": 1,
+      "retry_errors": [],
+      "error": null
+    }
+  ],
+  "limitations": [
+    "This is an LLM-based estimate, not ground truth.",
+    "Human review is required for high-impact conclusions.",
+    "Temporary API errors are recorded separately from final failures.",
+    "Only valid judge responses are included in score averages.",
+    "Missing dimension scores are excluded from that dimension's mean.",
+    "Citation metadata matching is checked programmatically; semantic citation support is still judged by the LLM."
+  ]
+}

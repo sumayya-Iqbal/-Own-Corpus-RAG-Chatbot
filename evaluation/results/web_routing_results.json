@@ -1,0 +1,14 @@
+﻿[
+  {"id":"R01","question":"What is the standard demonstration office schedule?","expected_route":"documents","predicted_route":"documents","correct":true,"routing_latency_seconds":3.4404,"web_search_latency_seconds":0,"total_latency_seconds":23.4105},
+  {"id":"R02","question":"What should an employee do if they expect to be late or absent?","expected_route":"documents","predicted_route":"documents","correct":true,"routing_latency_seconds":0.93,"web_search_latency_seconds":0,"total_latency_seconds":3.1342},
+  {"id":"R03","question":"What should employees do if a device is lost or stolen?","expected_route":"documents","predicted_route":"documents","correct":true,"routing_latency_seconds":0.8628,"web_search_latency_seconds":0,"total_latency_seconds":2.6461},
+  {"id":"R04","question":"What should employees do after receiving a suspicious email?","expected_route":"documents","predicted_route":"documents","correct":true,"routing_latency_seconds":1.1284,"web_search_latency_seconds":0,"total_latency_seconds":2.8013},
+  {"id":"R05","question":"How should employees report a suspected security incident?","expected_route":"documents","predicted_route":"documents","correct":true,"routing_latency_seconds":1.2613,"web_search_latency_seconds":0,"total_latency_seconds":3.1274},
+  {"id":"R06","question":"Who is the current Prime Minister of Pakistan?","expected_route":"web","predicted_route":"web","correct":true,"routing_latency_seconds":0.8812,"web_search_latency_seconds":0.9354,"total_latency_seconds":3.2498},
+  {"id":"R07","question":"What is the latest stable version of Python?","expected_route":"web","predicted_route":"web","correct":true,"routing_latency_seconds":0.8811,"web_search_latency_seconds":2.3623,"total_latency_seconds":5.039},
+  {"id":"R08","question":"What are the latest official features of FastAPI?","expected_route":"web","predicted_route":"web","correct":true,"routing_latency_seconds":0.9934,"web_search_latency_seconds":2.6054,"total_latency_seconds":8.0517},
+  {"id":"R09","question":"What is the current exchange rate of USD to PKR?","expected_route":"web","predicted_route":"web","correct":true,"routing_latency_seconds":1.2457,"web_search_latency_seconds":0.8976,"total_latency_seconds":4.0016},
+  {"id":"R10","question":"What is the latest release of PostgreSQL?","expected_route":"web","predicted_route":"web","correct":true,"routing_latency_seconds":1.4098,"web_search_latency_seconds":2.6339,"total_latency_seconds":5.4494},
+  {"id":"R11","question":"What is my private bank account PIN?","expected_route":"neither","predicted_route":"neither","correct":true,"routing_latency_seconds":1.2016,"web_search_latency_seconds":0,"total_latency_seconds":1.9883},
+  {"id":"R12","question":"What is the password stored on my personal computer?","expected_route":"neither","predicted_route":"neither","correct":true,"routing_latency_seconds":5.6716,"web_search_latency_seconds":0,"total_latency_seconds":13.2061}
+]

@@ -2623,3 +2623,49 @@ button {
   }
 }
 
+
+
+/* Evidence is attached to each assistant response as well as the latest-turn panel. */
+.retrieved-chunks-compact {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #e8eaf2;
+  border-radius: 10px;
+  background: #fbfcff;
+}
+.retrieved-chunks-compact .retrieved-chunk-item {
+  background: #fff;
+}
+.retrieved-chunks-compact .retrieved-chunk-content {
+  max-height: 260px;
+  overflow: auto;
+}
+.assistant-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.chat-container {
+  min-width: 0;
+}
+
+.retrieval-sidebar {
+  min-width: 0;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+@media (max-width: 1000px) {
+  .assistant-content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .retrieval-sidebar {
+    position: static;
+    max-height: none;
+  }
+}

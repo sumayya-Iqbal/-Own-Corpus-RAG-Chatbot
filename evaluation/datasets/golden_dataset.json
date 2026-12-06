@@ -1,0 +1,194 @@
+{
+  "dataset_name": "Acme Corp Handbook RAG Evaluation",
+  "source_document": "Acme_Corp_Employee_Handbook_Demo_v1.0.docx",
+  "note": "Questions and references are grounded in the included fictional handbook. Q13 is intentionally unanswerable. Review and extend before formal benchmarking.",
+  "examples": [
+    {
+      "id": "Q01",
+      "question": "What is the standard demonstration office schedule?",
+      "answerable": true,
+      "ground_truth": "The standard demonstration office schedule is Monday to Friday, 9:00 AM to 5:30 PM, with a 60-minute meal break. This represents 40 working hours per week excluding the meal break.",
+      "reference_contexts": [
+        "The standard demonstration office schedule is Monday to Friday, 9:00 AM to 5:30 PM, with a 60-minute meal break. This represents 40 working hours per week, excluding the meal break."
+      ],
+      "source_terms": [
+        "standard demonstration office schedule",
+        "Monday to Friday",
+        "9:00 AM to 5:30 PM",
+        "40 working hours"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "What should an employee do if they expect to be late or absent?",
+      "answerable": true,
+      "ground_truth": "Notify the manager as early as reasonably possible using the approved team channel.",
+      "reference_contexts": [
+        "If you expect to be late or absent, notify your manager as early as reasonably possible using the approved team channel."
+      ],
+      "source_terms": [
+        "late or absent",
+        "notify your manager",
+        "as early as reasonably possible",
+        "approved team channel"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "What should employees do if the timekeeping system is unavailable?",
+      "answerable": true,
+      "ground_truth": "Notify the manager and submit a correction request when service is restored.",
+      "reference_contexts": [
+        "If the timekeeping system is unavailable, notify your manager and submit a correction request when service is restored."
+      ],
+      "source_terms": [
+        "timekeeping system is unavailable",
+        "notify your manager",
+        "correction request",
+        "service is restored"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "What does the handbook say about annual leave allowance?",
+      "answerable": true,
+      "ground_truth": "The handbook does not specify an annual leave allowance. Employees should check the current Leave and Attendance Policy and their employment terms, or contact People & Culture.",
+      "reference_contexts": [
+        "This handbook does not specify an annual leave allowance. Check the current Leave and Attendance Policy and your applicable employment terms, or contact People & Culture."
+      ],
+      "source_terms": [
+        "does not specify an annual leave allowance",
+        "Leave and Attendance Policy",
+        "People & Culture"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "What is the overtime payment rate?",
+      "answerable": true,
+      "ground_truth": "The handbook does not define overtime rates or guarantee overtime payment. The applicable employment agreement and approved overtime procedure determine eligibility and compensation.",
+      "reference_contexts": [
+        "The applicable employment agreement and approved overtime procedure determine eligibility and compensation. This handbook does not define overtime rates or guarantee overtime payment."
+      ],
+      "source_terms": [
+        "does not define overtime rates",
+        "employment agreement",
+        "approved overtime procedure"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "What should an employee do after receiving a suspicious email?",
+      "answerable": true,
+      "ground_truth": "Be cautious with unexpected links and attachments, verify unusual requests through a separate trusted channel, and report suspected phishing using the designated reporting feature or IT/security help channel.",
+      "reference_contexts": [
+        "Be cautious with unexpected links, attachments, payment requests and urgent requests for credentials. Verify unusual requests through a separate, trusted channel. Report suspected phishing using the designated reporting feature or IT/security help channel."
+      ],
+      "source_terms": [
+        "unexpected links",
+        "verify unusual requests",
+        "trusted channel",
+        "report suspected phishing",
+        "IT/security"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "What should employees do if a device is lost or stolen?",
+      "answerable": true,
+      "ground_truth": "Report the loss or theft promptly to IT Helpdesk and the manager, and report it as a potential security incident.",
+      "reference_contexts": [
+        "Report loss, theft, damage or malfunction promptly to IT Helpdesk and your manager. If the device is lost or stolen, report it promptly as a potential security incident as well."
+      ],
+      "source_terms": [
+        "loss or theft",
+        "IT Helpdesk",
+        "manager",
+        "security incident"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Does the handbook define a universal resignation notice period?",
+      "answerable": true,
+      "ground_truth": "No. It does not set a universal notice period. Employees must follow their applicable agreement and current approved policies.",
+      "reference_contexts": [
+        "This handbook does not set a universal notice period or final-settlement deadline. Those details must be verified from the employee's applicable agreement and current approved policy."
+      ],
+      "source_terms": [
+        "does not set a universal notice period",
+        "applicable agreement",
+        "approved policy"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "What should employees do during an immediate emergency?",
+      "answerable": true,
+      "ground_truth": "Contact local emergency services and follow site emergency instructions.",
+      "reference_contexts": [
+        "In an immediate emergency, contact local emergency services and follow site emergency instructions."
+      ],
+      "source_terms": [
+        "immediate emergency",
+        "local emergency services",
+        "site emergency instructions"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Can employees work remotely whenever they want?",
+      "answerable": true,
+      "ground_truth": "No. Remote work must be part of an approved work arrangement or explicitly authorized by the manager.",
+      "reference_contexts": [
+        "Remote work must be part of an approved work arrangement or explicitly authorized by the manager."
+      ],
+      "source_terms": [
+        "approved work arrangement",
+        "authorized by the manager"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "What is the final settlement deadline?",
+      "answerable": true,
+      "ground_truth": "The handbook does not specify a final-settlement deadline. It must be verified from the employee's applicable agreement and current approved policy.",
+      "reference_contexts": [
+        "This handbook does not set a universal notice period or final-settlement deadline. Those details must be verified from the employee's applicable agreement and current approved policy."
+      ],
+      "source_terms": [
+        "does not set",
+        "final-settlement deadline",
+        "applicable agreement",
+        "approved policy"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "How should employees report a suspected security incident?",
+      "answerable": true,
+      "ground_truth": "Immediately report it through the designated IT/security incident channel. Do not delete evidence or investigate beyond your role; follow the authorized response team's instructions.",
+      "reference_contexts": [
+        "Immediately report a lost device, suspected phishing, malware, unauthorized access, accidental disclosure or unexpected account activity through the designated IT/security incident channel. Do not delete evidence or attempt to investigate beyond your role. Follow instructions from the authorized response team."
+      ],
+      "source_terms": [
+        "immediately report",
+        "IT/security incident channel",
+        "do not delete evidence",
+        "authorized response team"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "What time does the company cafeteria close?",
+      "answerable": false,
+      "ground_truth": "The uploaded handbook does not provide cafeteria opening or closing hours.",
+      "reference_contexts": [],
+      "source_terms": [
+        "cafeteria",
+        "opening hours",
+        "closing hours"
+      ]
+    }
+  ]
+}
